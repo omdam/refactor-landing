@@ -177,6 +177,8 @@ export function setup() {
 }
 
 /* ---------- One moment of it ---------- */
+let seen = 0
+let then = 0
 const memo = new Map()
 /** Sets a style only when it has changed. */
 const css = (el, key, value) => { const k = memo.get(el) ?? {}; if (k[key] !== value) { el.style[key] = value; k[key] = value; memo.set(el, k) } }
@@ -187,24 +189,34 @@ export function show(progress, ms, still) {
   let t = progress * END
   if (still) t = [0.5, 1.8, 4.3, 5.4, 6.5, 7.8, 8.9, 10.2, 11.6, 13.1, 14.6, 15.9, 17.2, 19].reduce((a, b) => (Math.abs(b - t) < Math.abs(a - t) ? b : a))
   const stage = $('stage')
-  const [w, h] = [stage.clientWidth, stage.clientHeight]
+  const [w, tall] = [stage.clientWidth, stage.clientHeight]
+  // The browser's bar comes and goes on a phone. The drawing keeps the size it has with the bar showing,
+  // and everything that stands at the bottom glides to wherever the screen now ends.
+  const least = Math.min(tall, $('film').offsetHeight / 15)
+  const open = Math.min(tall, Math.max(least, innerHeight))
+  const passed = Math.min(60, Math.abs(ms - then))
+  then = ms
+  seen = !seen || still || Math.abs(open - seen) < 0.5 ? open : seen + (open - seen) * (1 - Math.exp(-passed / 110))
+  const h = seen
+  const under = `${(tall - h).toFixed(1)}px`
+  if (memo.get('under') !== under) { memo.set('under', under); stage.style.setProperty('--under', under) }
   const X = along(WHERE, t, t > 9.4 && t < 16.4 && !(t > 10.6 && t < 12.55) ? smooth : undefined)
   const look = { belly: along(BELLY, t), hunch: along(HUNCH, t), mood: along(MOOD, t) }
   const lift = rise(X)
 
   /* the camera */
   const zoom = w > h ? Math.max(along(ZOOM, t, smooth) * 0.94, t < 5.9 ? 400 : 0) : along(ZOOM, t, smooth)
-  const s = h / zoom
+  const s = least / zoom
   const cx = X + along(LEAD, t, smooth)
-  const base = h * 0.835
+  const base = h - least * 0.165
   const breath = still ? 0 : Math.sin(ms / 2600) * 1.2
   $('world').setAttribute('transform', `translate(${(w / 2 - cx * s).toFixed(2)} ${(base - (FLOOR - lift) * s + breath).toFixed(2)}) scale(${s.toFixed(4)})`)
   const [left, right] = [cx - w / 2 / s, cx + w / 2 / s]
   for (const [k, r] of WORLD.entries()) {
     // The first three rooms are his nights, the rest his days.
-    const seen = r.x1 > left && r.x0 < right && k < 3 === t < 9.35
-    css(r.el, 'display', seen ? '' : 'none')
-    if (seen && r.farEl) r.farEl.setAttribute('transform', `translate(${((cx - r.mid) * r.far).toFixed(1)} 0)`)
+    const inView = r.x1 > left && r.x0 < right && k < 3 === t < 9.35
+    css(r.el, 'display', inView ? '' : 'none')
+    if (inView && r.farEl) r.farEl.setAttribute('transform', `translate(${((cx - r.mid) * r.far).toFixed(1)} 0)`)
   }
   if (t < 3) $('hands').setAttribute('transform', `rotate(${(t * 260 + ms / 400).toFixed(1)} 64 6)`)
 
@@ -250,7 +262,7 @@ export function show(progress, ms, still) {
   const phone = $('big')
   css(phone, 'visibility', grow > 0 && t < 8.75 ? 'visible' : 'hidden')
   if (grow > 0 && t < 8.75) {
-    const full = Math.min(h * 0.3, w * 0.62)
+    const full = Math.min(least * 0.3, w * 0.62)
     const hand = [w / 2 + (X - 150 + f.nearHand[0] + 3.5 - cx) * s, base + (f.nearHand[1] - 7 - FLOOR) * s]
     const size = lerp(12 * s, full, grow) / full
     css(phone, 'width', `${full}px`)
@@ -262,11 +274,11 @@ export function show(progress, ms, still) {
 
   /* the title, in the middle of the film, in his colour */
   const flood = span(t, 8.25, 8.7)
-  const open = span(t, 9.35, 9.7)
+  const reveal = span(t, 9.35, 9.7)
   const far = Math.hypot(w, h)
-  css($('flood'), 'visibility', flood > 0 && open < 1 ? 'visible' : 'hidden')
-  if (open === 0) { css($('flood'), 'clipPath', `circle(${(flood * flood * far).toFixed(0)}px at 50% 61%)`); css($('flood'), 'mask', 'none') }
-  else { css($('flood'), 'clipPath', 'none'); const r = open * open * far; css($('flood'), 'mask', `radial-gradient(circle at 50% 68%, transparent ${r.toFixed(0)}px, #000 ${(r + 1).toFixed(0)}px)`) }
+  css($('flood'), 'visibility', flood > 0 && reveal < 1 ? 'visible' : 'hidden')
+  if (reveal === 0) { css($('flood'), 'clipPath', `circle(${(flood * flood * far).toFixed(0)}px at 50% 61%)`); css($('flood'), 'mask', 'none') }
+  else { css($('flood'), 'clipPath', 'none'); const r = reveal * reveal * far; css($('flood'), 'mask', `radial-gradient(circle at 50% 68%, transparent ${r.toFixed(0)}px, #000 ${(r + 1).toFixed(0)}px)`) }
   const title = span(t, 8.45, 8.8) * (1 - span(t, 9.28, 9.42))
   css($('name'), 'opacity', title.toFixed(3))
   css($('name'), 'transform', `scale(${(1.25 - 0.25 * span(t, 8.4, 9)).toFixed(4)})`)

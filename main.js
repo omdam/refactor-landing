@@ -137,7 +137,7 @@ requestAnimationFrame(function tick(now) {
   const box = film.getBoundingClientRect()
   if (box.bottom > 0) {
     // The camera has a little weight, so a flick of the thumb lands softly.
-    const to = clamp(-box.top / (box.height - innerHeight))
+    const to = clamp(-box.top / (box.height - $('stage').offsetHeight))
     p = still.matches || Math.abs(to - p) > 0.12 ? to : p + (to - p) * (1 - Math.exp(-step / 90))
     show(p, ms, still.matches)
   }

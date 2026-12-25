@@ -16,7 +16,8 @@ section,article{scroll-margin-top:20px}
 
 /* ---------- The film ---------- */
 .film{height:1500svh;max-width:none!important;background:#1c2c2f}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#f3f7f2;background:#1c2c2f}
+/* As tall as the screen gets once the browser hides its bar. --under is the part the bar still covers. */
+.stage{position:sticky;top:0;height:100vh;height:100lvh;--under:0px;overflow:hidden;color:#f3f7f2;background:#1c2c2f}
 .stage.bright{color:var(--ink)}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .dim,.iris,.flood{position:absolute;inset:0;pointer-events:none}
@@ -29,7 +30,7 @@ section,article{scroll-margin-top:20px}
 .tell{position:absolute;inset:max(76px,11svh) var(--pad) auto;height:0}
 .tell p{position:absolute;inset:0 0 auto;margin:0 auto;max-width:22em;text-align:center;font-weight:800;font-size:clamp(32px,min(4.8vw,8.4svh),76px);line-height:1.1;letter-spacing:var(--tight);text-wrap:balance}
 [lang=ar] .tell p{line-height:1.35}
-.name{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;color:var(--ink);opacity:0;padding:0 var(--pad);pointer-events:none}
+.name{position:absolute;inset:0 0 var(--under);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;color:var(--ink);opacity:0;padding:0 var(--pad);pointer-events:none}
 .name h1{font-size:clamp(64px,17vw,300px);line-height:1}
 [lang=ar] .name h1{line-height:1.3}
 .name p{font-size:clamp(18px,2vw,28px);max-width:22em;text-wrap:balance}
@@ -37,7 +38,7 @@ section,article{scroll-margin-top:20px}
 .shows span{position:absolute;left:0;bottom:0;translate:-50% 0;white-space:nowrap;background:var(--ink);color:#f3f7f2;font-weight:700;font-size:clamp(15px,1.4vw,19px);padding:11px 20px;border-radius:99px;opacity:0}
 [dir=rtl] .shows span{left:auto;right:0;translate:50% 0}
 .shows span::after{content:"";position:absolute;left:50%;bottom:-5px;width:14px;height:14px;margin-left:-7px;background:inherit;rotate:45deg;border-radius:2px}
-.bugs{position:absolute;inset:auto 12px max(18px,3.2svh);display:flex;justify-content:center;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.bugs{position:absolute;inset:auto 12px calc(max(18px,3.2svh) + var(--under));display:flex;justify-content:center;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
 .bugs li{display:flex;align-items:center;gap:7px;padding:8px 15px 8px 10px;border-radius:99px;font-weight:600;font-size:15px;background:var(--coral);color:var(--ink);opacity:0;transform:translateY(20px) scale(.8);transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1),background-color .4s,color .4s}
 [dir=rtl] .bugs li{padding:8px 10px 8px 15px}
 .bugs li.open{opacity:1;transform:none}
@@ -50,7 +51,7 @@ section,article{scroll-margin-top:20px}
 .bugs span{background:linear-gradient(currentColor,currentColor) 0 55%/0 2px no-repeat;transition:background-size .4s}
 [dir=rtl] .bugs span{background-position:100% 55%}
 .bugs li.done span{background-size:100% 2px}
-.cue{position:absolute;inset:auto 0 max(22px,4svh);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;font-size:17px;pointer-events:none}
+.cue{position:absolute;inset:auto 0 calc(max(22px,4svh) + var(--under));display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;font-size:17px;pointer-events:none}
 .live .cue svg{animation:nudge 1.5s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(9px)}}
 header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad)}
