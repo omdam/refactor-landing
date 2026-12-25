@@ -1,4 +1,7 @@
 import { blend, drawFigure, viewBoxOf, FIGURES } from './engine.js'
+import { setup, show } from './story.js'
+
+setup()
 
 const $ = (id) => document.getElementById(id)
 const still = matchMedia('(prefers-reduced-motion: reduce)')
@@ -30,11 +33,6 @@ function frameAt(id, ms) {
   const at = (i) => frames[i < n ? i : legs - i]
   return blend(at(Math.floor(p)), at(Math.floor(p) + 1), (1 - Math.cos(Math.PI * (p % 1))) / 2)
 }
-const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
-const dye = (a, b, t) => Object.fromEntries(Object.keys(a).map((k) => {
-  const q = hex(b[k])
-  return [k, '#' + hex(a[k]).map((x, i) => Math.round(mix(x, q[i], t)).toString(16).padStart(2, '0')).join('')]
-}))
 
 /* ---------- The week ---------- */
 const WEEK = [
@@ -83,49 +81,6 @@ if (!still.matches) {
   }, { threshold: 0.6 }).observe(document.querySelector('.ring'))
 }
 
-/* ---------- The first picture: one athlete, four screens, one take ---------- */
-const TAKES = [
-  { shot: 'today', move: 'overhead', wear: 'leaf', colour: '#a3d9a5' },
-  { shot: 'run', move: 'run', wear: 'coral', colour: '#ff8f6b' },
-  { shot: 'rest', move: 'rest', wear: 'sand', colour: '#e4d8c2' },
-  { shot: 'food', move: 'walk', wear: 'gold', colour: '#f4d67c' },
-]
-$('screen').innerHTML = TAKES.map((t) => `<img data-shot="${t.shot}" width="768" height="1600" alt="">`).join('')
-const shots = [...$('screen').children]
-const boxes = TAKES.map((t) => viewBoxOf(t.move).split(' ').map(Number))
-const TAKE = 3600
-const CUT = 0.25 // the share of a take spent turning into the next one
-let p = 0
-let playing = !still.matches
-
-function show(ms) {
-  const i = Math.floor(p) % TAKES.length
-  const j = (i + 1) % TAKES.length
-  const cut = clamp((p % 1 - (1 - CUT)) / CUT)
-  const turn = smooth(cut)
-  const [a, b] = [TAKES[i], TAKES[j]]
-  $('show').style.background = a.colour
-  $('wash').style.background = b.colour
-  $('wash').style.clipPath = `circle(${(cut * cut * 130).toFixed(2)}% at ${document.documentElement.dir === 'rtl' ? 26 : 74}% 62%)`
-  shots.forEach((s, k) => {
-    s.style.zIndex = k === j ? 2 : k === i ? 1 : 0
-    s.style.clipPath = k === j ? `inset(${((1 - turn) * 100).toFixed(2)}% 0 0 0)` : 'none'
-  })
-  const f = turn ? blend(frameAt(a.move, ms), frameAt(b.move, ms), turn) : frameAt(a.move, ms)
-  $('star').innerHTML = drawFigure(turn < 0.5 ? a.move : b.move, f, turn ? dye(WEAR[a.wear], WEAR[b.wear], turn) : WEAR[a.wear])
-  $('star').setAttribute('viewBox', boxes[i].map((v, k) => mix(v, boxes[j][k], turn).toFixed(2)).join(' '))
-}
-$('star').setAttribute('preserveAspectRatio', 'xMidYMax meet')
-let shown = true
-new IntersectionObserver(([e]) => (shown = e.isIntersecting)).observe($('show'))
-
-function label() {
-  const ar = document.documentElement.lang === 'ar'
-  $('hold').setAttribute('aria-label', playing ? (ar ? 'وقف الحركة' : 'Pause') : ar ? 'شغّل الحركة' : 'Play')
-  $('hold').innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'}"/></svg>`
-}
-$('hold').onclick = () => { playing = !playing; label() }
-
 /* ---------- Entrances ---------- */
 /** A heading whose words rise one after the other. */
 function split(el, text) {
@@ -139,13 +94,13 @@ function split(el, text) {
     return n ? [' ', w] : [w]
   }))
 }
-document.querySelectorAll('.say p,.say .button,.tile p,.pace span,.week>p,.end p').forEach((el) => el.classList.add('soft'))
+document.querySelectorAll('.tile p,.pace span,.week>p,.end p').forEach((el) => el.classList.add('soft'))
 const enter = new IntersectionObserver((list) => list.forEach((e) => {
   if (!e.isIntersecting) return
   e.target.classList.add('in')
   enter.unobserve(e.target)
 }), { threshold: 0.3 })
-document.querySelectorAll('.tile,.week>ol,.close').forEach((el) => enter.observe(el))
+document.querySelectorAll('.tile,.week>ol,.close,.how').forEach((el) => enter.observe(el))
 // The week's heading stands in the section itself, which is too tall to be a third visible on a phone.
 new IntersectionObserver(([e], me) => { if (e.isIntersecting) { $('week').classList.add('in'); me.disconnect() } }, { threshold: 1 }).observe($('week').querySelector('h2'))
 
@@ -158,11 +113,8 @@ function speak(lang) {
     else el.textContent = el.dataset[lang]
   }
   for (const el of document.querySelectorAll('[data-shot]')) el.src = `shots/${el.dataset.shot}-${lang}.webp`
-  $('screen').setAttribute('aria-label', $('screen').getAttribute(`data-label-${lang}`))
   $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'
   $('lang').lang = lang === 'ar' ? 'en' : 'ar'
-  label()
-  show(0)
 }
 let saved
 try { saved = localStorage.getItem('lang') } catch {}
@@ -173,88 +125,23 @@ $('lang').onclick = () => {
   try { localStorage.setItem('lang', next) } catch {}
 }
 
-/* ---------- The opening: he runs the name in, and his colour becomes the page ---------- */
-const root = document.documentElement
-const hero = document.querySelector('.hero')
-const titles = () => document.querySelector('.say').classList.add('in')
-let opening = null
-function curtain() {
-  clearTimeout(window.uncover)
-  root.classList.remove('cover')
-  opening = null
-  titles()
-  hero.classList.add('ready')
-  for (const e of ['pointerdown', 'wheel', 'keydown']) removeEventListener(e, curtain)
-}
-if (root.classList.contains('cover') && scrollY < 40) {
-  clearTimeout(window.uncover)
-  for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, curtain, { passive: true })
-  const [RUN, HOLD, FLOOD, LAND] = [1700, 420, 750, 900]
-  const [from, to] = [viewBoxOf('run'), viewBoxOf('overhead')].map((b) => b.split(' ').map(Number))
-  const lead = $('lead')
-  let t = 0
-  opening = (step) => {
-    t += step
-    const rtl = root.dir === 'rtl'
-    const way = rtl ? -1 : 1
-    const [w, h] = [innerWidth, innerHeight]
-    const star = $('star').getBoundingClientRect()
-    const flood = clamp((t - RUN - HOLD) / FLOOD)
-    const land = smooth((t - RUN - HOLD - FLOOD) / LAND)
-    const turn = smooth(flood * 1.25)
-
-    // Across the name at a steady pace, easing off only at the end.
-    const r = clamp(t / RUN)
-    const go = r < 0.7 ? r * 1.15 : 0.805 + 0.195 * (1 - (1 - (r - 0.7) / 0.3) ** 2)
-    const size = Math.min(h * 0.5, w * 0.62)
-    const scale0 = size / star.height
-    const wide = star.width * scale0
-    const stop = rtl ? w * 0.22 : w * 0.78
-    const x = mix(rtl ? w + wide * 0.6 : -wide * 0.6, stop, go)
-    // The last letter comes out from behind him once he has stopped.
-    const rest = smooth((t - RUN * 0.92) / 300)
-    const shownTo = rtl ? x * (1 - rest) : mix(x, w, rest)
-    $('title').style.clipPath = rtl ? `inset(-20% 0 -20% ${((shownTo / w) * 100).toFixed(2)}%)` : `inset(-20% ${(100 - (shownTo / w) * 100).toFixed(2)}% -20% 0)`
-    $('track').style.transformOrigin = rtl ? '100% 0' : '0 0'
-    $('track').style.transform = `scaleX(${clamp(rtl ? 1 - shownTo / w : shownTo / w)})`
-
-    // From the middle of the screen to his place beside the phone, turning to face us on the way.
-    const s = mix(scale0, 1, land)
-    const feet = mix(h * 0.5 + w * 0.13, star.bottom, land)
-    const mid = mix(x, star.left + star.width / 2, land)
-    const face = way < 0 ? mix(-1, 1, turn) : 1
-    lead.style.visibility = 'visible'
-    lead.style.width = `${star.width}px`
-    lead.style.height = `${star.height}px`
-    lead.style.transform = `translate(${mid - (star.width * s * face) / 2}px, ${feet - star.height * s}px) scale(${s * face}, ${s})`
-    lead.setAttribute('viewBox', from.map((v, k) => mix(v, to[k], turn).toFixed(2)).join(' '))
-    const f = turn ? blend(frameAt('run', ms * 1.25), frameAt('overhead', ms), turn) : frameAt('run', ms * 1.25)
-    lead.innerHTML = drawFigure(turn < 0.5 ? 'run' : 'overhead', f, dye(WEAR.green, WEAR.leaf, turn))
-
-    if (t < RUN + HOLD + FLOOD) {
-      $('flood').style.clipPath = `circle(${(flood * flood * 150).toFixed(2)}% at ${x}px ${feet - (star.height * s) / 2}px)`
-      return
-    }
-    // The colour is everywhere: drop the dark behind it and close in on the panel.
-    document.querySelector('.dark').style.display = 'none'
-    titles()
-    const box = $('show').getBoundingClientRect()
-    const edge = [box.top, w - box.right, h - box.bottom, box.left].map((v) => `${(v * land).toFixed(1)}px`)
-    $('flood').style.clipPath = `inset(${edge.join(' ')} round ${parseFloat(getComputedStyle($('show')).borderRadius) * land}px)`
-    if (land === 1) curtain()
-  }
-} else curtain()
-
-/* ---------- One clock for the page; the pause button stops all of it ---------- */
+/* ---------- One clock for the page ---------- */
+const film = $('film')
 let last
 let ms = 0
+let p = 0
 requestAnimationFrame(function tick(now) {
   const step = Math.min(60, now - (last ?? now))
   last = now
-  if (playing) {
-    ms += step
-    if (opening) opening(step)
-    else if (shown) { p = (p + step / TAKE) % TAKES.length; show(ms) }
+  if (!still.matches) ms += step
+  const box = film.getBoundingClientRect()
+  if (box.bottom > 0) {
+    // The camera has a little weight, so a flick of the thumb lands softly.
+    const to = clamp(-box.top / (box.height - innerHeight))
+    p = still.matches || Math.abs(to - p) > 0.12 ? to : p + (to - p) * (1 - Math.exp(-step / 90))
+    show(p, ms, still.matches)
+  }
+  if (!still.matches) {
     for (const a of actors) if (a.on) a.draw(ms)
     count(ms)
   }

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Refactor: one app for the gym and the plate</title>
-<meta name="claude:search" content="Landing page for Refactor, an Android training and food app. A cartoon athlete and the app screens change together in the first picture, followed by coloured tiles for lifting, rest, food and running, and the seven-day week. English and Arabic.">
+<title>Refactor: the story of one body</title>
+<meta name="claude:search" content="Landing page for Refactor, an Android training and food app. A scroll-driven cartoon film: a tired man with a sore back finds the app and changes over ninety days. Then coloured tiles for lifting, rest, food and running, and the seven-day week. English and Arabic.">
 <meta name="description" content="It knows today's workout, times your rest and tracks what you eat.">
-<meta name="theme-color" content="#eef2ec">
+<meta name="theme-color" content="#1c2c2f">
 <meta property="og:title" content="Refactor">
 <meta property="og:description" content="One app for the gym and the plate.">
 <meta property="og:image" content="https://omdam.github.io/refactor-landing/og.png">
@@ -14,48 +14,31 @@
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>
-// Cover the page before its first paint, so the opening starts from black. If the script never arrives, the page shows anyway.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('live')
-  if (!location.hash) {
-    document.documentElement.classList.add('cover')
-    window.uncover = setTimeout(() => document.documentElement.classList.remove('cover', 'live'), 5000)
-  }
-}
-</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('live')</script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
-<div class="opening" id="opening" aria-hidden="true">
-  <div class="dark"><div class="title" id="title" data-en="Refactor" data-ar="ريفاكتور">Refactor</div><div class="track" id="track"></div></div>
-  <div class="flood" id="flood"></div>
-  <svg id="lead" preserveAspectRatio="xMidYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
-</div>
-<header>
-  <a class="name" href="#top" data-en="Refactor" data-ar="ريفاكتور">Refactor</a>
-  <nav>
-    <a href="#training" data-en="Training" data-ar="التمرين">Training</a>
-    <a href="#food" data-en="Food" data-ar="الأكل">Food</a>
-    <a href="#week" data-en="The week" data-ar="الأسبوع">The week</a>
-    <button id="lang" type="button" lang="ar">العربية</button>
-  </nav>
-</header>
-
 <main id="top">
-  <section class="hero">
-    <div class="say">
-      <h1 data-en="One app for the gym and the plate" data-ar="أبليكيشن واحد للجيم والأكل">One app for the gym and the plate</h1>
-      <p data-en="It knows today’s workout, times your rest and tracks what you eat." data-ar="عارف تمرين النهارده، بيحسبلك الراحة، وبيتابع أكلك.">It knows today’s workout, times your rest and tracks what you eat.</p>
-      <a class="button" href="#training"><span data-en="See what it does" data-ar="شوف بيعمل إيه">See what it does</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-    </div>
-    <div class="show" id="show">
-      <div class="wash" id="wash"></div>
-      <div class="phone"><div class="screen" id="screen" role="img" data-label-en="Screens of the app: today, a run, the rest timer and the day’s food" data-label-ar="شاشات الأبليكيشن: النهارده، جري، عداد الراحة، وأكل اليوم"></div></div>
-      <svg id="star" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-      <button id="hold" type="button"></button>
+  <section class="film" id="film" aria-label="The story">
+    <div class="stage" id="stage">
+      <svg class="scene" aria-hidden="true"><g id="world" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+      <div class="dim" id="dim"></div>
+      <div class="iris" id="iris"></div>
+      <div class="pocket" id="big" aria-hidden="true"><div class="glass"><div id="roll"><img data-shot="today" width="768" height="1600" alt=""><img data-shot="food" width="768" height="1600" alt=""></div></div></div>
+      <div class="flood" id="flood"></div>
+      <div class="shows" id="shows" aria-hidden="true"></div>
+      <div class="name in" id="name"><h1 data-en="Refactor" data-ar="ريفاكتور">Refactor</h1><p data-en="To change how something works inside, without replacing it." data-ar="تغيّر الحاجة من جواها، من غير ما تستبدلها."></p></div>
+      <div class="tell" id="tell"></div>
+      <ul class="bugs" id="bugs"></ul>
+      <p class="cue" id="cue"><span data-en="Scroll, and he moves" data-ar="انزل، وهو هيتحرك معاك">Scroll, and he moves</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
+      <header>
+        <a class="mark" href="#top" data-en="Refactor" data-ar="ريفاكتور">Refactor</a>
+        <nav><a href="#training" data-en="Skip the story" data-ar="عدّي الحكاية">Skip the story</a><button id="lang" type="button" lang="ar">العربية</button></nav>
+      </header>
     </div>
   </section>
+
+  <section class="how"><h2 data-en="What was in his phone" data-ar="اللي كان في موبايله"></h2></section>
 
   <section class="tiles" id="training">
     <article class="tile move">
@@ -92,7 +75,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <p data-en="No account. Everything stays on your phone, and only the exercise videos need the internet." data-ar="من غير حساب. كل حاجة على موبايلك، وفيديوهات التمارين بس هي اللي محتاجة نت."></p>
     </div>
     <svg data-move="high-knees" data-wear="leaf"></svg>
-  </div></section>
+  </div>
+  <p class="note" data-en="This is a cartoon story, not medical advice. If something hurts, see a doctor." data-ar="دي حكاية كارتون، مش نصيحة طبية. لو حاجة بتوجعك، روح لدكتور."></p></section>
 </main>
 </body>
 </html>

@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--ground);color:var(--ink);font:400 17px/1.5 Alexandria,system-ui,sans-serif}
-header,main>section{max-width:1440px;margin-inline:auto}
+main>section{max-width:1440px;margin-inline:auto}
 main{overflow-x:clip}
 svg{display:block;overflow:visible}
 a{color:inherit}
@@ -14,30 +14,56 @@ h1,h2{font-weight:800;letter-spacing:var(--tight);line-height:var(--lh);text-wra
 p{text-wrap:pretty}
 section,article{scroll-margin-top:20px}
 
-header{display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad)}
-.name{font-weight:800;font-size:20px;text-decoration:none;padding:9px 0}
-nav{display:flex;align-items:center;gap:36px;font-size:16px}
+/* ---------- The film ---------- */
+.film{height:1500svh;max-width:none!important;background:#1c2c2f}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#f3f7f2;background:#1c2c2f}
+.stage.bright{color:var(--ink)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.dim,.iris,.flood{position:absolute;inset:0;pointer-events:none}
+.dim{background:#0c1512;opacity:0}
+.iris{background:#000;visibility:hidden}
+.flood{background:var(--green);visibility:hidden}
+.pocket{position:absolute;left:0;top:0;visibility:hidden;border-radius:16%/7.8%;background:#000;box-shadow:0 0 0 2px #3a433d;will-change:transform}
+.glass{aspect-ratio:768/1600;overflow:hidden;border-radius:13%/6.3%}
+.glass img{display:block;width:100%;height:auto}
+.tell{position:absolute;inset:max(76px,11svh) var(--pad) auto;height:0}
+.tell p{position:absolute;inset:0 0 auto;margin:0 auto;max-width:22em;text-align:center;font-weight:800;font-size:clamp(32px,min(4.8vw,8.4svh),76px);line-height:1.1;letter-spacing:var(--tight);text-wrap:balance}
+[lang=ar] .tell p{line-height:1.35}
+.name{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;color:var(--ink);opacity:0;padding:0 var(--pad);pointer-events:none}
+.name h1{font-size:clamp(64px,17vw,300px);line-height:1}
+[lang=ar] .name h1{line-height:1.3}
+.name p{font-size:clamp(18px,2vw,28px);max-width:22em;text-wrap:balance}
+.shows{position:absolute;left:0;top:0}
+.shows span{position:absolute;left:0;bottom:0;translate:-50% 0;white-space:nowrap;background:var(--ink);color:#f3f7f2;font-weight:700;font-size:clamp(15px,1.4vw,19px);padding:11px 20px;border-radius:99px;opacity:0}
+[dir=rtl] .shows span{left:auto;right:0;translate:50% 0}
+.shows span::after{content:"";position:absolute;left:50%;bottom:-5px;width:14px;height:14px;margin-left:-7px;background:inherit;rotate:45deg;border-radius:2px}
+.bugs{position:absolute;inset:auto 12px max(18px,3.2svh);display:flex;justify-content:center;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.bugs li{display:flex;align-items:center;gap:7px;padding:8px 15px 8px 10px;border-radius:99px;font-weight:600;font-size:15px;background:var(--coral);color:var(--ink);opacity:0;transform:translateY(20px) scale(.8);transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1),background-color .4s,color .4s}
+[dir=rtl] .bugs li{padding:8px 10px 8px 15px}
+.bugs li.open{opacity:1;transform:none}
+.bugs svg{width:19px;height:19px}
+.bugs .yes{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .15s}
+.bugs .no{transition:opacity .2s}
+.bugs li.done{background:var(--ink);color:#f3f7f2}
+.bugs li.done .yes{stroke-dashoffset:0;stroke:var(--green)}
+.bugs li.done .no{opacity:0}
+.bugs span{background:linear-gradient(currentColor,currentColor) 0 55%/0 2px no-repeat;transition:background-size .4s}
+[dir=rtl] .bugs span{background-position:100% 55%}
+.bugs li.done span{background-size:100% 2px}
+.cue{position:absolute;inset:auto 0 max(22px,4svh);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;font-size:17px;pointer-events:none}
+.live .cue svg{animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(9px)}}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad)}
+.mark{font-weight:800;font-size:20px;text-decoration:none;padding:9px 0}
+nav{display:flex;align-items:center;gap:clamp(18px,3vw,36px);font-size:16px}
 nav a{text-decoration:none;padding:10px 0}
 nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 #lang{font:inherit;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer}
+.stage :focus-visible{outline-color:currentColor}
 
-.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:40px;padding:12px var(--pad) 0}
-.say{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
-h1{font-size:clamp(44px,6.5vw,92px)}
-.say p{font-size:20px;color:var(--soft);max-width:28em}
-.button{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border-radius:99px;background:var(--ink);color:#f3f7f2;font-weight:700;font-size:18px;text-decoration:none}
-.button svg{transition:translate .25s}
-.button:hover svg{translate:0 4px}
-.show{position:relative;height:min(660px,calc(100svh - 100px));min-height:480px;border-radius:56px;background:var(--green);overflow:hidden;isolation:isolate}
-.wash{position:absolute;inset:0;z-index:-1;clip-path:circle(0 at 74% 62%)}
-.phone{position:absolute;inset-inline-start:9%;top:9%;width:clamp(230px,23vw,300px);padding:8px;border-radius:46px;background:#000;border:2px solid #3a433d;rotate:-6deg}
-[dir=rtl] .phone{rotate:6deg}
-.screen{position:relative;aspect-ratio:768/1600;border-radius:37px;overflow:hidden;background:var(--ink)}
-.screen img{position:absolute;inset:0;width:100%;height:100%}
-#star{position:absolute;inset-inline-end:4%;bottom:5%;width:42%;height:82%}
-#hold{position:absolute;inset-inline-end:18px;top:18px;width:44px;height:44px;border:0;border-radius:50%;background:#0c0f0d1f;color:var(--ink);display:grid;place-items:center;cursor:pointer}
-#hold:hover{background:#0c0f0d38}
-
+.how{padding:clamp(80px,9vw,130px) var(--pad) 24px}
+.how h2{font-size:clamp(38px,4.8vw,68px)}
+.note{margin-top:28px;font-size:15px;color:var(--soft)}
 .tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding:var(--gap) var(--pad) 0}
 .tile{border-radius:var(--round);padding:38px;height:500px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
 .tile h2{font-size:clamp(28px,2.9vw,42px);max-width:11em}
@@ -70,15 +96,6 @@ h1{font-size:clamp(44px,6.5vw,92px)}
 .end p{margin-top:20px;font-size:20px;max-width:26em}
 .end svg{width:100%;height:430px;align-self:end;margin-bottom:22px}
 
-/* ---------- The opening ---------- */
-.opening{position:fixed;inset:0;z-index:50;display:none;overflow:hidden}
-.cover .opening{display:block}
-.dark{position:absolute;inset:0;background:var(--ink);color:#f3f7f2}
-.title{position:absolute;inset:0 0 auto;top:50%;translate:0 -50%;text-align:center;font-weight:800;font-size:21vw;line-height:1.3;letter-spacing:var(--tight);white-space:nowrap;clip-path:inset(0 100% 0 0)}
-.track{position:absolute;inset-inline:0;top:calc(50% + 13vw);height:6px;background:var(--green);transform:scaleX(0)}
-.flood{position:absolute;inset:0;background:var(--green);clip-path:circle(0)}
-#lead{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
-
 /* ---------- Entrances. Only with .live, which the page's script sets ---------- */
 .w{display:inline-block;overflow:hidden;padding:.28em .06em;margin:-.28em -.06em;vertical-align:top}
 .w i{display:inline-block;font-style:normal}
@@ -87,10 +104,6 @@ h1{font-size:clamp(44px,6.5vw,92px)}
 .live .soft{opacity:0;transform:translateY(24px);transition:opacity .7s .35s,transform .9s .35s cubic-bezier(.16,1,.3,1)}
 .live .in .soft{opacity:1;transform:none}
 
-.live .phone{transform:translateY(125%) rotate(16deg);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
-.live .ready .phone{transform:none}
-.live #hold{opacity:0;transition:opacity .4s 1s}
-.live .ready #hold{opacity:1}
 
 /* Each athlete arrives the way his exercise moves. */
 .live .tile>svg,.live .pace svg,.live .end svg{transition:transform 1.25s .15s cubic-bezier(.16,1,.3,1)}
@@ -116,10 +129,6 @@ h1{font-size:clamp(44px,6.5vw,92px)}
 /* Tied to the scroll, where the browser can run it off the main thread. */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .phone{animation:settle linear both;animation-timeline:scroll();animation-range:0 70vh}
-    @keyframes settle{to{rotate:0deg;translate:0 -9%}}
-    .say{animation:leave linear both;animation-timeline:scroll();animation-range:10vh 80vh}
-    @keyframes leave{to{translate:0 90px;opacity:.15}}
     .tiles{perspective:1400px}
     .tile{--x:-22%;--r:-9deg;animation:lock linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
     .rest,.run{--x:22%;--r:9deg}
@@ -130,19 +139,11 @@ h1{font-size:clamp(44px,6.5vw,92px)}
 }
 
 @media(max-width:900px){
+  .bugs{gap:6px;inset-inline:6px}
+  .bugs li{font-size:13.5px;gap:4px;padding:7px 11px 7px 7px}
+  [dir=rtl] .bugs li{padding:7px 7px 7px 11px}
+  .bugs svg{width:17px;height:17px}
   :root{--round:32px;--gap:12px}
-  nav a{display:none}
-  .hero{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding-top:8px}
-  .say{gap:18px;padding:0 4px}
-  .say p{font-size:17px}
-  h1{font-size:clamp(40px,13vw,72px)}
-  [lang=ar] h1{font-size:clamp(38px,11.5vw,66px)}
-  .button{height:56px;font-size:17px}
-  .show{height:430px;min-height:0;border-radius:36px}
-  .phone{inset-inline-start:5%;top:8%;width:min(204px,52vw);padding:6px;border-radius:34px}
-  .screen{border-radius:27px}
-  #star{width:40%;height:78%;inset-inline-end:3%}
-  #hold{top:12px;inset-inline-end:12px}
   .tiles{display:flex;flex-direction:column}
   .tile{height:auto;padding:26px}
   .tile>svg{flex:none;height:210px;margin-top:14px}
@@ -164,8 +165,10 @@ h1{font-size:clamp(44px,6.5vw,92px)}
   .end svg{height:280px}
 }
 @media(max-width:900px){
-  .title{font-size:20vw}
-  .say{animation:none}
+  .bugs{gap:6px;inset-inline:6px}
+  .bugs li{font-size:13.5px;gap:4px;padding:7px 11px 7px 7px}
+  [dir=rtl] .bugs li{padding:7px 7px 7px 11px}
+  .bugs svg{width:17px;height:17px}
   .tile{--x:-16%;--r:-6deg}
   .rest,.run{--x:16%;--r:6deg}
   .live .week li{transform:translateX(calc(var(--side)*112%)) rotate(calc(var(--side)*6deg))}
