@@ -4,8 +4,9 @@
 [lang=ar]{--tight:0;--lh:1.28}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ground);color:var(--ink);font:400 17px/1.5 Alexandria,system-ui,sans-serif;overflow-x:clip}
-main,header{max-width:1440px;margin:0 auto}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.5 Alexandria,system-ui,sans-serif}
+header,main>section{max-width:1440px;margin-inline:auto}
+main{overflow-x:clip}
 svg{display:block;overflow:visible}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
@@ -61,20 +62,70 @@ h1{font-size:clamp(44px,6.5vw,92px)}
 .week ol{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .week li{background:var(--c);height:390px;border-radius:34px;padding:22px 18px;display:flex;flex-direction:column}
 .week b{font-size:clamp(15px,1.5vw,22px);line-height:1.3}
-.week span{font-size:15px;margin-top:4px}
+.week li span{font-size:15px;margin-top:4px}
 .week svg{margin-top:auto;width:100%;height:190px}
 
-.end{margin:clamp(80px,9vw,130px) var(--pad) var(--pad);background:var(--green);border-radius:56px;padding:0 6%;height:500px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:32px;overflow:hidden}
+.close{padding:clamp(80px,9vw,130px) var(--pad) var(--pad)}
+.end{background:var(--green);border-radius:56px;padding:0 6%;height:500px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:32px;overflow:hidden}
 .end p{margin-top:20px;font-size:20px;max-width:26em}
 .end svg{width:100%;height:430px;align-self:end;margin-bottom:22px}
 
-/* The camera moves with the scroll where the browser can do it by itself. */
+/* ---------- The opening ---------- */
+.opening{position:fixed;inset:0;z-index:50;display:none;overflow:hidden}
+.cover .opening{display:block}
+.dark{position:absolute;inset:0;background:var(--ink);color:#f3f7f2}
+.title{position:absolute;inset:0 0 auto;top:50%;translate:0 -50%;text-align:center;font-weight:800;font-size:21vw;line-height:1.3;letter-spacing:var(--tight);white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.track{position:absolute;inset-inline:0;top:calc(50% + 13vw);height:6px;background:var(--green);transform:scaleX(0)}
+.flood{position:absolute;inset:0;background:var(--green);clip-path:circle(0)}
+#lead{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+
+/* ---------- Entrances. Only with .live, which the page's script sets ---------- */
+.w{display:inline-block;overflow:hidden;padding:.28em .06em;margin:-.28em -.06em;vertical-align:top}
+.w i{display:inline-block;font-style:normal}
+.live .w i{transform:translateY(135%) rotate(7deg);transform-origin:0 100%;transition:transform .95s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--n)*70ms)}
+.live .in .w i,.live .in.split .w i{transform:none}
+.live .soft{opacity:0;transform:translateY(24px);transition:opacity .7s .35s,transform .9s .35s cubic-bezier(.16,1,.3,1)}
+.live .in .soft{opacity:1;transform:none}
+
+.live .phone{transform:translateY(125%) rotate(16deg);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+.live .ready .phone{transform:none}
+.live #hold{opacity:0;transition:opacity .4s 1s}
+.live .ready #hold{opacity:1}
+
+/* Each athlete arrives the way his exercise moves. */
+.live .tile>svg,.live .pace svg,.live .end svg{transition:transform 1.25s .15s cubic-bezier(.16,1,.3,1)}
+.live .move>svg{transform:translateY(120%)}
+.live .rest>svg{transform:translateY(115%)}
+.live .pace svg{transform:translateX(-260%);transition-duration:1.5s;transition-timing-function:cubic-bezier(.2,.7,.3,1)}
+.live .ring{transform:scale(.3) rotate(-120deg);transition:transform 1.2s .1s cubic-bezier(.16,1,.3,1)}
+.live .in>svg,.live .in .end svg,.live .in .pace svg,.live .in .ring{transform:none}
+.live .tile .big{transform:translateY(60%) scale(.6);transform-origin:0 100%;opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .3s}
+[dir=rtl].live .tile .big{transform-origin:100% 100%}
+.live .in .big{transform:none;opacity:1}
+
+/* The week is dealt from one pile. */
+.live .week li{transform:translateX(calc((3 - var(--i))*(100% + 10px)*var(--dir))) translateY(60px) rotate(calc((var(--i) - 3)*5deg)) scale(.86);transition:transform 1.15s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms + .1s)}
+.live .week ol.in li{transform:none}
+
+/* The closing panel opens from the athlete, like the first one did. */
+.live .end{clip-path:circle(0 at var(--ex) 70%);transition:clip-path 1.5s cubic-bezier(.45,0,.2,1)}
+.live .in .end{clip-path:circle(150% at var(--ex) 70%)}
+:root{--dir:1;--ex:78%}
+[dir=rtl]{--dir:-1;--ex:22%}
+
+/* Tied to the scroll, where the browser can run it off the main thread. */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     .phone{animation:settle linear both;animation-timeline:scroll();animation-range:0 70vh}
-    @keyframes settle{to{rotate:0deg;translate:0 -7%}}
-    .tile,.end{animation:near linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-    @keyframes near{from{scale:.9}}
+    @keyframes settle{to{rotate:0deg;translate:0 -9%}}
+    .say{animation:leave linear both;animation-timeline:scroll();animation-range:10vh 80vh}
+    @keyframes leave{to{translate:0 90px;opacity:.15}}
+    .tiles{perspective:1400px}
+    .tile{--x:-22%;--r:-9deg;animation:lock linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+    .rest,.run{--x:22%;--r:9deg}
+    [dir=rtl] :is(.move,.eat){--x:22%;--r:9deg}
+    [dir=rtl] :is(.rest,.run){--x:-22%;--r:-9deg}
+    @keyframes lock{from{transform:translate3d(var(--x),120px,0) rotate(var(--r)) scale(.8)}}
   }
 }
 
@@ -106,10 +157,17 @@ h1{font-size:clamp(44px,6.5vw,92px)}
   .week p{font-size:17px}
   .week li{height:92px;border-radius:26px;padding:0 20px;display:grid;grid-template-columns:1fr 100px;grid-template-rows:auto auto;align-content:center}
   .week b{font-size:19px}
-  .week span{margin-top:0}
+  .week li span{margin-top:0}
   .week svg{grid-column:2;grid-row:1/3;height:70px;margin:0;align-self:center}
   .end{height:auto;display:flex;flex-direction:column;align-items:stretch;padding:40px 26px 0;border-radius:36px;gap:20px}
   .end p{font-size:17px;margin-top:14px}
   .end svg{height:280px}
+}
+@media(max-width:900px){
+  .title{font-size:20vw}
+  .say{animation:none}
+  .tile{--x:-16%;--r:-6deg}
+  .rest,.run{--x:16%;--r:6deg}
+  .live .week li{transform:translateX(calc(var(--side)*112%)) rotate(calc(var(--side)*6deg))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

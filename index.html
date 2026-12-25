@@ -14,9 +14,24 @@
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>
+// Cover the page before its first paint, so the opening starts from black. If the script never arrives, the page shows anyway.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('live')
+  if (!location.hash) {
+    document.documentElement.classList.add('cover')
+    window.uncover = setTimeout(() => document.documentElement.classList.remove('cover', 'live'), 5000)
+  }
+}
+</script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
+<div class="opening" id="opening" aria-hidden="true">
+  <div class="dark"><div class="title" id="title" data-en="Refactor" data-ar="ريفاكتور">Refactor</div><div class="track" id="track"></div></div>
+  <div class="flood" id="flood"></div>
+  <svg id="lead" preserveAspectRatio="xMidYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+</div>
 <header>
   <a class="name" href="#top" data-en="Refactor" data-ar="ريفاكتور">Refactor</a>
   <nav>
@@ -71,13 +86,13 @@
     <ol id="days"></ol>
   </section>
 
-  <section class="end">
+  <section class="close"><div class="end">
     <div>
       <h2 data-en="Works in a gym with no signal" data-ar="شغال في الجيم من غير نت"></h2>
       <p data-en="No account. Everything stays on your phone, and only the exercise videos need the internet." data-ar="من غير حساب. كل حاجة على موبايلك، وفيديوهات التمارين بس هي اللي محتاجة نت."></p>
     </div>
     <svg data-move="high-knees" data-wear="leaf"></svg>
-  </section>
+  </div></section>
 </main>
 </body>
 </html>

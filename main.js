@@ -46,8 +46,8 @@ const WEEK = [
   ['Friday', 'الجمعة', 'Mobility', 'مرونة', 'inch-worm', 'blue', 'sky'],
   ['Saturday', 'السبت', 'Circuit, core', 'دايرة وكور', 'high-knees', 'coral', 'coral'],
 ]
-$('days').innerHTML = WEEK.map(([en, ar, wen, war, id, c, wear]) =>
-  `<li style="--c:var(--${c})"><b data-en="${en}" data-ar="${ar}"></b><span data-en="${wen}" data-ar="${war}"></span><svg data-move="${id}" data-wear="${wear}"></svg></li>`).join('')
+$('days').innerHTML = WEEK.map(([en, ar, wen, war, id, c, wear], i) =>
+  `<li style="--c:var(--${c});--i:${i};--side:${i % 2 ? 1 : -1}"><b data-en="${en}" data-ar="${ar}"></b><span data-en="${wen}" data-ar="${war}"></span><svg data-move="${id}" data-wear="${wear}"></svg></li>`).join('')
 
 /* ---------- Everything that only moves while it is on the screen ---------- */
 const actors = [...document.querySelectorAll('[data-move]')].map((el) => {
@@ -126,12 +126,37 @@ function label() {
 }
 $('hold').onclick = () => { playing = !playing; label() }
 
+/* ---------- Entrances ---------- */
+/** A heading whose words rise one after the other. */
+function split(el, text) {
+  el.replaceChildren(...text.split(' ').flatMap((word, n) => {
+    const w = document.createElement('span')
+    const i = document.createElement('i')
+    w.className = 'w'
+    i.style.setProperty('--n', n)
+    i.textContent = word
+    w.append(i)
+    return n ? [' ', w] : [w]
+  }))
+}
+document.querySelectorAll('.say p,.say .button,.tile p,.pace span,.week>p,.end p').forEach((el) => el.classList.add('soft'))
+const enter = new IntersectionObserver((list) => list.forEach((e) => {
+  if (!e.isIntersecting) return
+  e.target.classList.add('in')
+  enter.unobserve(e.target)
+}), { threshold: 0.3 })
+document.querySelectorAll('.tile,.week>ol,.close').forEach((el) => enter.observe(el))
+// The week's heading stands in the section itself, which is too tall to be a third visible on a phone.
+new IntersectionObserver(([e], me) => { if (e.isIntersecting) { $('week').classList.add('in'); me.disconnect() } }, { threshold: 1 }).observe($('week').querySelector('h2'))
+
 /* ---------- Language ---------- */
 function speak(lang) {
-  const root = document.documentElement
-  root.lang = lang
-  root.dir = lang === 'ar' ? 'rtl' : 'ltr'
-  for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset[lang]
+  document.documentElement.lang = lang
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+  for (const el of document.querySelectorAll('[data-en]')) {
+    if (/^H[12]$/.test(el.tagName)) split(el, el.dataset[lang])
+    else el.textContent = el.dataset[lang]
+  }
   for (const el of document.querySelectorAll('[data-shot]')) el.src = `shots/${el.dataset.shot}-${lang}.webp`
   $('screen').setAttribute('aria-label', $('screen').getAttribute(`data-label-${lang}`))
   $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'
@@ -148,6 +173,78 @@ $('lang').onclick = () => {
   try { localStorage.setItem('lang', next) } catch {}
 }
 
+/* ---------- The opening: he runs the name in, and his colour becomes the page ---------- */
+const root = document.documentElement
+const hero = document.querySelector('.hero')
+const titles = () => document.querySelector('.say').classList.add('in')
+let opening = null
+function curtain() {
+  clearTimeout(window.uncover)
+  root.classList.remove('cover')
+  opening = null
+  titles()
+  hero.classList.add('ready')
+  for (const e of ['pointerdown', 'wheel', 'keydown']) removeEventListener(e, curtain)
+}
+if (root.classList.contains('cover') && scrollY < 40) {
+  clearTimeout(window.uncover)
+  for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, curtain, { passive: true })
+  const [RUN, HOLD, FLOOD, LAND] = [1700, 420, 750, 900]
+  const [from, to] = [viewBoxOf('run'), viewBoxOf('overhead')].map((b) => b.split(' ').map(Number))
+  const lead = $('lead')
+  let t = 0
+  opening = (step) => {
+    t += step
+    const rtl = root.dir === 'rtl'
+    const way = rtl ? -1 : 1
+    const [w, h] = [innerWidth, innerHeight]
+    const star = $('star').getBoundingClientRect()
+    const flood = clamp((t - RUN - HOLD) / FLOOD)
+    const land = smooth((t - RUN - HOLD - FLOOD) / LAND)
+    const turn = smooth(flood * 1.25)
+
+    // Across the name at a steady pace, easing off only at the end.
+    const r = clamp(t / RUN)
+    const go = r < 0.7 ? r * 1.15 : 0.805 + 0.195 * (1 - (1 - (r - 0.7) / 0.3) ** 2)
+    const size = Math.min(h * 0.5, w * 0.62)
+    const scale0 = size / star.height
+    const wide = star.width * scale0
+    const stop = rtl ? w * 0.22 : w * 0.78
+    const x = mix(rtl ? w + wide * 0.6 : -wide * 0.6, stop, go)
+    // The last letter comes out from behind him once he has stopped.
+    const rest = smooth((t - RUN * 0.92) / 300)
+    const shownTo = rtl ? x * (1 - rest) : mix(x, w, rest)
+    $('title').style.clipPath = rtl ? `inset(-20% 0 -20% ${((shownTo / w) * 100).toFixed(2)}%)` : `inset(-20% ${(100 - (shownTo / w) * 100).toFixed(2)}% -20% 0)`
+    $('track').style.transformOrigin = rtl ? '100% 0' : '0 0'
+    $('track').style.transform = `scaleX(${clamp(rtl ? 1 - shownTo / w : shownTo / w)})`
+
+    // From the middle of the screen to his place beside the phone, turning to face us on the way.
+    const s = mix(scale0, 1, land)
+    const feet = mix(h * 0.5 + w * 0.13, star.bottom, land)
+    const mid = mix(x, star.left + star.width / 2, land)
+    const face = way < 0 ? mix(-1, 1, turn) : 1
+    lead.style.visibility = 'visible'
+    lead.style.width = `${star.width}px`
+    lead.style.height = `${star.height}px`
+    lead.style.transform = `translate(${mid - (star.width * s * face) / 2}px, ${feet - star.height * s}px) scale(${s * face}, ${s})`
+    lead.setAttribute('viewBox', from.map((v, k) => mix(v, to[k], turn).toFixed(2)).join(' '))
+    const f = turn ? blend(frameAt('run', ms * 1.25), frameAt('overhead', ms), turn) : frameAt('run', ms * 1.25)
+    lead.innerHTML = drawFigure(turn < 0.5 ? 'run' : 'overhead', f, dye(WEAR.green, WEAR.leaf, turn))
+
+    if (t < RUN + HOLD + FLOOD) {
+      $('flood').style.clipPath = `circle(${(flood * flood * 150).toFixed(2)}% at ${x}px ${feet - (star.height * s) / 2}px)`
+      return
+    }
+    // The colour is everywhere: drop the dark behind it and close in on the panel.
+    document.querySelector('.dark').style.display = 'none'
+    titles()
+    const box = $('show').getBoundingClientRect()
+    const edge = [box.top, w - box.right, h - box.bottom, box.left].map((v) => `${(v * land).toFixed(1)}px`)
+    $('flood').style.clipPath = `inset(${edge.join(' ')} round ${parseFloat(getComputedStyle($('show')).borderRadius) * land}px)`
+    if (land === 1) curtain()
+  }
+} else curtain()
+
 /* ---------- One clock for the page; the pause button stops all of it ---------- */
 let last
 let ms = 0
@@ -156,7 +253,8 @@ requestAnimationFrame(function tick(now) {
   last = now
   if (playing) {
     ms += step
-    if (shown) { p = (p + step / TAKE) % TAKES.length; show(ms) }
+    if (opening) opening(step)
+    else if (shown) { p = (p + step / TAKE) % TAKES.length; show(ms) }
     for (const a of actors) if (a.on) a.draw(ms)
     count(ms)
   }
