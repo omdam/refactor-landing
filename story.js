@@ -46,19 +46,52 @@ const upright = { ...FIGURES.walk.frames[0], nearFoot: [142, 188], farFoot: [162
 const EAT = [{ ...upright, nearHand: [190, 100] }, { ...upright, nearHand: [181, 53], tilt: 4 }]
 const swing = (frames, beat, ms) => blend(frames[0], frames[1], (1 - Math.cos((Math.PI * ms) / beat)) / 2)
 const figure = (id, ms) => { const f = FIGURES[id].frames; return swing([f[0], f.at(-1)], FIGURES[id].beat, ms) }
-// Every walk and run is paced by the ground he covers, so his feet follow the scroll.
-const stride = (id, x, size) => figure(id, (x / size) * FIGURES[id].beat)
+/**
+ * A step, paced by the ground he covers. While a foot is down it moves back exactly as fast as he moves
+ * forward, so it stays planted, and one foot is always down.
+ * step: how far the body travels over a planted foot. down: the share of the time a foot is down.
+ */
+const GAIT = {
+  run: { step: 62, down: 0.5, lift: 40, hip: 119, lean: 15, head: [27, 7], arm: [-0.25, 0.85, 1.5], bob: 2.5 },
+  walk: { step: 48, down: 0.58, lift: 14, hip: 112, lean: 1, head: [3, -5], arm: [-0.05, 0.42, 0.35], bob: 1.5 },
+  trudge: { step: 34, down: 0.64, lift: 8, hip: 114, lean: 3, head: [5, -3], arm: [0, 0.14, 0.2], bob: 1.5 },
+}
+const SOLE = 189 // where the ankle is when the shoe is on the floor
+function stride(id, x) {
+  const g = GAIT[id]
+  const at = (((x * g.down) / g.step) % 1 + 1) % 1
+  const foot = (phase) => {
+    if (phase < g.down) {
+      const u = phase / g.down
+      const off = smooth((u - 0.78) / 0.22) // the heel comes up last
+      return [[146 + g.step * (0.5 - u), SOLE - 5 * off], [1, 0.55 * off]]
+    }
+    const v = (phase - g.down) / (1 - g.down)
+    const up = Math.sin(Math.PI * v ** 0.85)
+    return [[146 + g.step * (smooth(v) - 0.5), SOLE - 5 * (1 - v) - g.lift * up], [1 - 0.6 * up * (g.lift / 40), 0.55 * (1 - v) + up * (g.lift / 40)]]
+  }
+  const hip = [146, g.hip + g.bob * Math.cos(4 * Math.PI * (at - g.down / 2))]
+  const shoulder = [hip[0] + g.lean, hip[1] - 55]
+  const arm = (phase) => {
+    const a = g.arm[0] - g.arm[1] * Math.cos(2 * Math.PI * phase)
+    const elbow = [shoulder[0] + 29 * Math.sin(a), shoulder[1] + 29 * Math.cos(a)]
+    return [elbow, [elbow[0] + 27 * Math.sin(a + g.arm[2]), elbow[1] + 27 * Math.cos(a + g.arm[2])]]
+  }
+  const [near, far] = [foot(at), foot((at + 0.5) % 1)]
+  const [nearArm, farArm] = [arm(at), arm(at + 0.5)]
+  return { hip, shoulder, head: [hip[0] + g.head[0], shoulder[1] - 31], tilt: g.head[1], nearFoot: near[0], nearToe: near[1], farFoot: far[0], farToe: far[1], nearElbow: nearArm[0], nearHand: nearArm[1], farElbow: farArm[0], farHand: farArm[1], bend }
+}
 const POSE = {
   type: (ms) => swing(TYPE, 420, ms),
   ache: (ms) => swing(ACHE, 700, ms),
-  trudge: (ms, x) => slump(stride('walk', x, 34), 1),
+  trudge: (ms, x) => slump(stride('trudge', x), 1),
   pant: (ms) => swing(PANT, 560, ms),
   edge: (ms) => swing(EDGE, 1900, ms),
   phone: (ms) => swing(PHONE, 2200, ms),
   bench: (ms) => figure('bench', ms),
-  run: (ms, x, look) => slump(stride('run', x, 62), look.hunch * 0.7),
+  run: (ms, x, look) => slump(stride('run', x), look.hunch * 0.6),
   worm: (ms) => figure('inch-worm', ms * 0.8),
-  walk: (ms, x, look) => slump(stride('walk', x, 40), look.hunch * 0.6),
+  walk: (ms, x, look) => slump(stride('walk', x), look.hunch * 0.6),
   cook: (ms) => swing(EAT, 1100, ms),
   press: (ms) => figure('overhead', ms),
   proud: (ms) => { const f = FIGURES.walk.frames[0]; const b = Math.sin(ms / 900); return { ...f, nearFoot: [142, 188], farFoot: [160, 188], nearHand: [126, 100 + b], farHand: [174, 100 + b], nearElbow: [112, 82 + b], farElbow: [188, 82 + b], shoulder: [f.shoulder[0] - 1, f.shoulder[1] + b], head: [f.head[0] - 2, f.head[1] + b], tilt: -6 } },
@@ -294,7 +327,7 @@ export function show(progress, ms, still) {
   ;[...$('tell').children].forEach((el, k) => line(el, during(t, TELL[k][0], TELL[k][1])))
   ;[...$('shows').children].forEach((el, k) => line(el, during(t, SHOWS[k][0], SHOWS[k][1]), -10))
   const top = base + (Math.min(f.head[1], name === 'press' ? f.nearHand[1] - 6 : 999, name === 'bench' ? 92 : 999) - 34 - FLOOR) * s
-  css($('shows'), 'transform', `translate(${(w / 2 + (X - cx) * s).toFixed(1)}px, ${top.toFixed(1)}px)`)
+  css($('shows'), 'transform', `translate(${(w / 2 + (X + (name === 'run' ? 26 : 0) - cx) * s).toFixed(1)}px, ${top.toFixed(1)}px)`)
   ;[...$('bugs').children].forEach((el, k) => {
     const [, , from, to] = BUGS[k]
     el.classList.toggle('open', t >= from)

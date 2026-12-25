@@ -20,7 +20,7 @@ function reach(from, to, l1, l2, bend) {
 /** Leans an upright pose into a bent back and a hanging head. */
 export const slump = (f, h) => {
   const by = (p, x, y) => p && [p[0] + x * h, p[1] + y * h]
-  return { ...f, shoulder: by(f.shoulder, 13, 8), head: by(f.head, 27, 17), tilt: f.tilt + 24 * h, nearHand: by(f.nearHand, 14, 10), farHand: by(f.farHand, 14, 10) }
+  return { ...f, shoulder: by(f.shoulder, 13, 8), head: by(f.head, 27, 17), tilt: f.tilt + 24 * h, nearHand: by(f.nearHand, 14, 10), farHand: by(f.farHand, 14, 10), nearElbow: by(f.nearElbow, 13, 9), farElbow: by(f.farElbow, 13, 9) }
 }
 
 /**
