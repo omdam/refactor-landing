@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refactor: one app for the gym and the plate</title>
+<meta name="claude:search" content="Landing page for Refactor, an Android training and food app. A cartoon athlete and the app screens change together in the first picture, followed by coloured tiles for lifting, rest, food and running, and the seven-day week. English and Arabic.">
+<meta name="description" content="It knows today's workout, times your rest and tracks what you eat.">
+<meta name="theme-color" content="#eef2ec">
+<meta property="og:title" content="Refactor">
+<meta property="og:description" content="One app for the gym and the plate.">
+<meta property="og:image" content="https://omdam.github.io/refactor-landing/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="#top" data-en="Refactor" data-ar="ريفاكتور">Refactor</a>
+  <nav>
+    <a href="#training" data-en="Training" data-ar="التمرين">Training</a>
+    <a href="#food" data-en="Food" data-ar="الأكل">Food</a>
+    <a href="#week" data-en="The week" data-ar="الأسبوع">The week</a>
+    <button id="lang" type="button" lang="ar">العربية</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="say">
+      <h1 data-en="One app for the gym and the plate" data-ar="أبليكيشن واحد للجيم والأكل">One app for the gym and the plate</h1>
+      <p data-en="It knows today’s workout, times your rest and tracks what you eat." data-ar="عارف تمرين النهارده، بيحسبلك الراحة، وبيتابع أكلك.">It knows today’s workout, times your rest and tracks what you eat.</p>
+      <a class="button" href="#training"><span data-en="See what it does" data-ar="شوف بيعمل إيه">See what it does</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="show" id="show">
+      <div class="wash" id="wash"></div>
+      <div class="phone"><div class="screen" id="screen" role="img" data-label-en="Screens of the app: today, a run, the rest timer and the day’s food" data-label-ar="شاشات الأبليكيشن: النهارده، جري، عداد الراحة، وأكل اليوم"></div></div>
+      <svg id="star" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+      <button id="hold" type="button"></button>
+    </div>
+  </section>
+
+  <section class="tiles" id="training">
+    <article class="tile move">
+      <h2 data-en="Watch the move, then lift" data-ar="اتفرج على الحركة وبعدين شيل"></h2>
+      <p data-en="Sets, reps, rest and the last weight, beside a drawing that moves." data-ar="المجموعات والعدات والراحة وآخر وزن، جنب رسمة بتتحرك."></p>
+      <svg data-move="bench" data-wear="green"></svg>
+    </article>
+    <article class="tile rest">
+      <div class="big" id="rest" aria-hidden="true">1:50</div>
+      <h2 data-en="Rest starts by itself" data-ar="الراحة بتبدأ لوحدها"></h2>
+      <svg data-move="rest" data-wear="calm"></svg>
+    </article>
+    <article class="tile eat" id="food">
+      <h2 data-en="Eat what matches the day" data-ar="كُل اللي يناسب يومك"></h2>
+      <p data-en="Tick it, or swap it. The grams work themselves out." data-ar="علّم عليه أو بدّله. الجرامات بتتحسب لوحدها."></p>
+      <div class="ring"><svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="88" stroke="#d9ba60" stroke-width="20"/><circle id="arc" cx="100" cy="100" r="88" stroke="#0c0f0d" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 100 100)"/></svg><div><b id="kcal">1440</b><span data-en="of 2000 kcal" data-ar="من 2000 سعرة"></span></div></div>
+    </article>
+    <article class="tile run">
+      <h2 data-en="Run by your heart rate" data-ar="اجري على نبضك"></h2>
+      <p data-en="Every minute has a zone and a number to hold." data-ar="كل دقيقة ليها منطقة ونبض تمشي عليه."></p>
+      <div class="pace"><div><div class="big" id="run" aria-hidden="true">4:20</div><span data-en="Zone 2, 113 to 132 bpm" data-ar="منطقة 2، نبض 113 لـ 132"></span></div><svg data-move="run" data-wear="coral"></svg></div>
+    </article>
+  </section>
+
+  <section class="week" id="week">
+    <h2 data-en="Seven days, already balanced" data-ar="سبع أيام متوزعين صح"></h2>
+    <p data-en="Gym days never sit back to back. Move them around whenever you need to." data-ar="مفيش يومين جيم ورا بعض. وبدّل الأيام وقت ما تحب."></p>
+    <ol id="days"></ol>
+  </section>
+
+  <section class="end">
+    <div>
+      <h2 data-en="Works in a gym with no signal" data-ar="شغال في الجيم من غير نت"></h2>
+      <p data-en="No account. Everything stays on your phone, and only the exercise videos need the internet." data-ar="من غير حساب. كل حاجة على موبايلك، وفيديوهات التمارين بس هي اللي محتاجة نت."></p>
+    </div>
+    <svg data-move="high-knees" data-wear="leaf"></svg>
+  </section>
+</main>
+</body>
+</html>
