@@ -1202,7 +1202,7 @@ var e = {
 	}
 }, 
 // ../core-plan/src/athlete/draw.ts
-w = "#d59a6d", T = "#ab7650", E = "#050606", D = [30, 28], O = [41, 41], k = (e) => Math.round(e * 10) / 10, A = (e, t, n) => [e[0] + (t[0] - e[0]) * n, e[1] + (t[1] - e[1]) * n];
+w = "#b0734e", T = "#8a5237", E = "#231714", D = [30, 28], O = [41, 41], k = (e) => Math.round(e * 10) / 10, A = (e, t, n) => [e[0] + (t[0] - e[0]) * n, e[1] + (t[1] - e[1]) * n];
 function j(e, t, [n, r], i) {
 	let a = t[0] - e[0], o = t[1] - e[1], s = Math.hypot(a, o) || 1, c = n + r - .5, l = t;
 	s > c && (l = [e[0] + a / s * c, e[1] + o / s * c], a = l[0] - e[0], o = l[1] - e[1], s = c);
@@ -1275,10 +1275,9 @@ function z(e, t, n) {
 	}
 	return s + c + _ + v + `<g transform="translate(${k(t.head[0])} ${k(t.head[1])}) rotate(${k(t.tilt)})">
 <path d="M-18 2C-18-12-8-19 2-19C13-19 19-11 19-1L22.5 5C23 7 21 8 19 8C18 15 12 20 3 20C-9 20-18 14-18 2Z" fill="${w}"/>
-<path d="M-9 6C-7 13-1 12 5 11C9 9.5 14 9.5 18.5 11C17 17 11 21 3 21C-9 21-17 15-18 4L-10 0Z" fill="${E}"/>
+<path d="M-10 5C-8 10-2 9.500 4 9.500C9 8 14 8 18.500 9.500C18 18 12 23 3 23C-10 23-18.500 16-18.500 3L-11-3Z" fill="${E}"/>
 <path d="M9 14.500C12 16 14.5 15.5 16 14" stroke="#fff" stroke-width="2.2"/>
 <path d="M-19 4C-23-8-19-20-9-22C-5-27 6-27 10-23C17-23 21-17 19-10C12-13 4-13-4-12C-7-7-8-2-10 3C-13 1-16 1-19 4Z" fill="${E}"/>
-<path d="M-19.5-7C-8-13 6-14 19.5-10" stroke="${n.band}" stroke-width="6" stroke-linecap="butt"/>
 <circle cx="-9" cy="3" r="4.5" fill="${T}"/><circle cx="11" cy="0" r="2.5" fill="#1a1a22"/><path d="M7-5.500L15-5" stroke="${E}" stroke-width="2.6"/></g>` + b + y + x;
 }
 function B(e) {

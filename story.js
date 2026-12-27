@@ -17,8 +17,8 @@ const along = (marks, t, ease = (x) => x) => {
 }
 
 /* ---------- Clothes and poses ---------- */
-const OLD = { long: true, shirt: '#76858a', shirtFar: '#566469', shirtNear: '#829297', shorts: '#46535a', shortsFar: '#364147', shoes: '#cfd7d3', shoesFar: '#98a39e', socks: '#cfd7d3', frame: '#8c9891', plate: '#4b5650' }
-const NEW = { shirt: '#0c0f0d', shirtFar: '#26302a', shorts: '#ffffff', shortsFar: '#dfe6da', shoes: '#0c0f0d', shoesFar: '#26302a', socks: '#ffffff', band: '#ffffff', frame: '#527556', plate: '#0c0f0d' }
+const OLD = { shirt: '#f1ede4', trousers: '#dbe6f1', shorts: '#5a86b8', shortsFar: '#41658f', shoes: '#8f5c3a', shoesFar: '#6d432a', socks: '#8a5237', frame: '#8c9891', plate: '#4b5650' }
+const NEW = { shirt: '#17a2a5', shorts: '#2b303a', shortsFar: '#1d2129', shoes: '#ffffff', shoesFar: '#dfe5e6', socks: '#e9eeee', sole: '#17a2a5', wrist: '#f4743a', frame: '#527556', plate: '#0c0f0d' }
 const bend = { nearArm: 1, farArm: 1, nearLeg: -1, farLeg: -1 }
 const sit = { hip: [120, 146], nearFoot: [164, 190], farFoot: [173, 190], bend }
 const TYPE = [
@@ -235,6 +235,7 @@ export function show(progress, ms, still) {
   if (memo.get('under') !== under) { memo.set('under', under); stage.style.setProperty('--under', under) }
   const X = along(WHERE, t, t > 9.4 && t < 16.4 && !(t > 10.6 && t < 12.55) ? smooth : undefined)
   const look = { belly: along(BELLY, t), hunch: along(HUNCH, t), mood: along(MOOD, t) }
+  look.grey = look.belly // it goes as the belly does
   const lift = rise(X)
 
   /* the camera */
@@ -288,7 +289,7 @@ export function show(progress, ms, still) {
   $('aura').innerHTML = aura
   const ghost = during(t, 18.5, 99, 0.5) * 0.34
   $('ghost').setAttribute('opacity', ghost.toFixed(2))
-  if (ghost) { $('ghost').setAttribute('transform', 'translate(4880 -140)'); $('ghost').innerHTML = drawHero(POSE.type(ms), OLD, { belly: 1, hunch: 1, mood: -1 }) }
+  if (ghost) { $('ghost').setAttribute('transform', 'translate(4880 -140)'); $('ghost').innerHTML = drawHero(POSE.type(ms), OLD, { belly: 1, hunch: 1, mood: -1, grey: 1 }) }
 
   /* the phone comes out of his hand and fills the picture */
   const grow = span(t, 6.75, 7.4)

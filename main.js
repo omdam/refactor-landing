@@ -11,15 +11,15 @@ const mix = (a, b, t) => a + (b - a) * t
 const INK = '#0c0f0d'
 
 /* ---------- The athlete ---------- */
-const onColour = (far, frame) => ({ shirt: INK, shirtFar: far, shorts: '#ffffff', shortsFar: '#dfe6da', shoes: INK, shoesFar: far, socks: '#ffffff', band: '#ffffff', frame, pad: INK, plate: INK })
+const onColour = (far, frame) => ({ shirt: INK, shirtFar: far, shorts: '#ffffff', shortsFar: '#dfe6da', shoes: INK, shoesFar: far, socks: '#ffffff', frame, pad: INK, plate: INK })
 const WEAR = {
-  green: { shirt: '#a3d9a5', shirtFar: '#77b17b', shorts: '#f3f7f2', shortsFar: '#c3ccc5', shoes: '#a3d9a5', shoesFar: '#77b17b', socks: '#ffffff', band: '#a3d9a5', frame: '#8c9891', pad: '#4b5650', plate: '#4b5650' },
+  green: { shirt: '#a3d9a5', shirtFar: '#77b17b', shorts: '#f3f7f2', shortsFar: '#c3ccc5', shoes: '#a3d9a5', shoesFar: '#77b17b', socks: '#ffffff', frame: '#8c9891', pad: '#4b5650', plate: '#4b5650' },
   leaf: onColour('#1f2b21', '#527556'),
   coral: onColour('#3a201a', '#a24f36'),
   sky: onColour('#24333b', '#3f7690'),
   gold: onColour('#33290f', '#8a6a1c'),
   sand: onColour('#262d29', '#6b6048'),
-  calm: { ...onColour('#262d29', '#6b6048'), shorts: INK, shortsFar: '#262d29', shoes: '#ffffff', shoesFar: '#efe8da', socks: INK, band: INK },
+  calm: { ...onColour('#262d29', '#6b6048'), shorts: INK, shortsFar: '#262d29', shoes: '#ffffff', shoesFar: '#efe8da', socks: INK },
 }
 
 function frameAt(id, ms) {
@@ -81,6 +81,14 @@ if (!still.matches) {
   }, { threshold: 0.6 }).observe(document.querySelector('.ring'))
 }
 
+/* ---------- The two of him, in 3D or 2D ---------- */
+$('styles').onclick = ({ target }) => {
+  const { pick } = target.dataset
+  if (!pick) return
+  for (const b of $('styles').children) b.setAttribute('aria-pressed', b === target)
+  for (const img of document.querySelectorAll('[data-style]')) img.hidden = img.dataset.style !== pick
+}
+
 /* ---------- Entrances ---------- */
 /** A heading whose words rise one after the other. */
 function split(el, text) {
@@ -100,7 +108,7 @@ const enter = new IntersectionObserver((list) => list.forEach((e) => {
   e.target.classList.add('in')
   enter.unobserve(e.target)
 }), { threshold: 0.3 })
-document.querySelectorAll('.tile,.week>ol,.close,.how').forEach((el) => enter.observe(el))
+document.querySelectorAll('.tile,.week>ol,.close,.how,.pair,.same>h2').forEach((el) => enter.observe(el))
 // The week's heading stands in the section itself, which is too tall to be a third visible on a phone.
 new IntersectionObserver(([e], me) => { if (e.isIntersecting) { $('week').classList.add('in'); me.disconnect() } }, { threshold: 1 }).observe($('week').querySelector('h2'))
 
@@ -112,6 +120,8 @@ function speak(lang) {
     if (/^H[12]$/.test(el.tagName)) split(el, el.dataset[lang])
     else el.textContent = el.dataset[lang]
   }
+  for (const el of document.querySelectorAll('[data-alt-en]')) el.alt = lang === 'ar' ? el.dataset.altAr : el.dataset.altEn
+  $('styles').setAttribute('aria-label', lang === 'ar' ? $('styles').dataset.labelAr : $('styles').dataset.labelEn)
   for (const el of document.querySelectorAll('[data-shot]')) el.src = `shots/${el.dataset.shot}-${lang}.webp`
   $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'
   $('lang').lang = lang === 'ar' ? 'en' : 'ar'

@@ -62,6 +62,23 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 #lang{font:inherit;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer}
 .stage :focus-visible{outline-color:currentColor}
 
+/* ---------- The two of him ---------- */
+/* Both pictures are --tall, so they share one scale and one floor. */
+.same{--tall:min(640px,74svh,(100vw - 2*var(--pad))*.88);padding:clamp(80px,9vw,130px) var(--pad) 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.same h2{font-size:clamp(38px,4.8vw,68px)}
+.styles{display:flex;gap:4px;padding:4px;border-radius:99px;background:#dbe3d9}
+.styles button{font:700 16px/1 Alexandria,system-ui,sans-serif;color:inherit;background:none;border:0;border-radius:99px;min-width:60px;height:44px;cursor:pointer}
+.styles [aria-pressed=true]{background:var(--ink);color:#f3f7f2}
+.pair{grid-column:1/-1;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--round);overflow:hidden}
+.pair figure{padding:26px 0 0;background:linear-gradient(var(--floor),var(--floor)) bottom/100% 52px no-repeat,var(--c)}
+.pair figure{--c:var(--sand);--floor:#cbbd9f}
+.pair .after{--c:var(--green);--floor:#77b17b}
+.pair figcaption{text-align:center;font-weight:800;font-size:clamp(20px,2.4vw,34px);margin-bottom:18px}
+.pair figure>div{display:flex;justify-content:center;height:var(--tall);margin-bottom:26px}
+.pair img{height:100%;width:auto;flex:none}
+.pair img[hidden]{display:none}
+.pair .after [data-style="3d"]{translate:0 .575%} /* his render stands 9px of 1565 higher */
+
 .how{padding:clamp(80px,9vw,130px) var(--pad) 24px}
 .how h2{font-size:clamp(38px,4.8vw,68px)}
 .note{margin-top:28px;font-size:15px;color:var(--soft)}
@@ -111,6 +128,8 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 .live .move>svg{transform:translateY(120%)}
 .live .rest>svg{transform:translateY(115%)}
 .live .pace svg{transform:translateX(-260%);transition-duration:1.5s;transition-timing-function:cubic-bezier(.2,.7,.3,1)}
+.live .after>div{opacity:0;transform:translateX(calc(var(--dir)*28px));transition:opacity .9s .25s,transform 1.2s .25s cubic-bezier(.16,1,.3,1)}
+.live .pair.in .after>div{opacity:1;transform:none}
 .live .ring{transform:scale(.3) rotate(-120deg);transition:transform 1.2s .1s cubic-bezier(.16,1,.3,1)}
 .live .in>svg,.live .in .end svg,.live .in .pace svg,.live .in .ring{transform:none}
 .live .tile .big{transform:translateY(60%) scale(.6);transform-origin:0 100%;opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .3s}
@@ -145,6 +164,8 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
   [dir=rtl] .bugs li{padding:7px 7px 7px 11px}
   .bugs svg{width:17px;height:17px}
   :root{--round:32px;--gap:12px}
+  .same{grid-template-columns:1fr;justify-items:start}
+  .pair{justify-self:stretch;grid-template-columns:44fr 56fr}
   .tiles{display:flex;flex-direction:column}
   .tile{height:auto;padding:26px}
   .tile>svg{flex:none;height:210px;margin-top:14px}
