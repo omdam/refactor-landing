@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Refactor: the story of one body</title>
-<meta name="claude:search" content="Landing page for Refactor, an Android training and food app. A scroll-driven cartoon film: a tired man with a sore back finds the app and changes over ninety days. Then coloured tiles for lifting, rest, food and running, and the seven-day week. English and Arabic.">
+<meta name="claude:search" content="Landing page for Refactor, an Android training and food app. A scroll-driven cartoon film: a tired man with a sore back finds the app and changes over ninety days. Then coloured tiles where 3D robots show lifting, rest and running, plus food, and the seven-day week. English and Arabic.">
 <meta name="description" content="It knows today's workout, times your rest and tracks what you eat.">
 <meta name="theme-color" content="#1c2c2f">
 <meta property="og:title" content="Refactor">
@@ -43,13 +43,13 @@
   <section class="tiles" id="training">
     <article class="tile move">
       <h2 data-en="Watch the move, then lift" data-ar="اتفرج على الحركة وبعدين شيل"></h2>
-      <p data-en="Sets, reps, rest and the last weight, beside a drawing that moves." data-ar="المجموعات والعدات والراحة وآخر وزن، جنب رسمة بتتحرك."></p>
-      <svg data-move="bench" data-wear="green"></svg>
+      <p data-en="A robot shows you the form. You see the sets, the rest and how long it takes before you start." data-ar="روبوت بيوريك الأداء الصح. وبتعرف المجموعات والراحة والوقت قبل ما تبدأ."></p>
+      <canvas data-move="bench" data-wear="green"></canvas>
     </article>
     <article class="tile rest">
       <div class="big" id="rest" aria-hidden="true">1:50</div>
       <h2 data-en="Rest starts by itself" data-ar="الراحة بتبدأ لوحدها"></h2>
-      <svg data-move="rest" data-wear="calm"></svg>
+      <canvas data-move="rest" data-wear="calm" data-who="woman"></canvas>
     </article>
     <article class="tile eat" id="food">
       <h2 data-en="Eat what matches the day" data-ar="كُل اللي يناسب يومك"></h2>
@@ -59,7 +59,7 @@
     <article class="tile run">
       <h2 data-en="Run by your heart rate" data-ar="اجري على نبضك"></h2>
       <p data-en="Every minute has a zone and a number to hold." data-ar="كل دقيقة ليها منطقة ونبض تمشي عليه."></p>
-      <div class="pace"><div><div class="big" id="run" aria-hidden="true">4:20</div><span data-en="Zone 2, 113 to 132 bpm" data-ar="منطقة 2، نبض 113 لـ 132"></span></div><svg data-move="run" data-wear="coral"></svg></div>
+      <div class="pace"><div><div class="big" id="run" aria-hidden="true">4:20</div><span data-en="Zone 2, 113 to 132 bpm" data-ar="منطقة 2، نبض 113 لـ 132"></span></div><canvas data-move="run" data-wear="coral"></canvas></div>
     </article>
   </section>
 
@@ -74,7 +74,7 @@
       <h2 data-en="Works in a gym with no signal" data-ar="شغال في الجيم من غير نت"></h2>
       <p data-en="No account. Everything stays on your phone, and only the exercise videos need the internet." data-ar="من غير حساب. كل حاجة على موبايلك، وفيديوهات التمارين بس هي اللي محتاجة نت."></p>
     </div>
-    <svg data-move="high-knees" data-wear="leaf"></svg>
+    <canvas data-move="high-knees" data-wear="leaf" data-who="woman"></canvas>
   </div>
   <p class="note" data-en="This is a cartoon story, not medical advice. If something hurts, see a doctor." data-ar="دي حكاية كارتون، مش نصيحة طبية. لو حاجة بتوجعك، روح لدكتور."></p></section>
 </main>

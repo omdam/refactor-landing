@@ -10,7 +10,7 @@ const smooth = (x) => ((x = clamp(x)), x * x * (3 - 2 * x))
 const mix = (a, b, t) => a + (b - a) * t
 const INK = '#0c0f0d'
 
-/* ---------- The athlete ---------- */
+/* ---------- The cartoon athlete, for browsers without 3D ---------- */
 const onColour = (far, frame) => ({ shirt: INK, shirtFar: far, shorts: '#ffffff', shortsFar: '#dfe6da', shoes: INK, shoesFar: far, socks: '#ffffff', band: '#ffffff', frame, pad: INK, plate: INK })
 const WEAR = {
   green: { shirt: '#a3d9a5', shirtFar: '#77b17b', shorts: '#f3f7f2', shortsFar: '#c3ccc5', shoes: '#a3d9a5', shoesFar: '#77b17b', socks: '#ffffff', band: '#a3d9a5', frame: '#8c9891', pad: '#4b5650', plate: '#4b5650' },
@@ -45,18 +45,44 @@ const WEEK = [
   ['Saturday', 'السبت', 'Circuit, core', 'دايرة وكور', 'high-knees', 'coral', 'coral'],
 ]
 $('days').innerHTML = WEEK.map(([en, ar, wen, war, id, c, wear], i) =>
-  `<li style="--c:var(--${c});--i:${i};--side:${i % 2 ? 1 : -1}"><b data-en="${en}" data-ar="${ar}"></b><span data-en="${wen}" data-ar="${war}"></span><svg data-move="${id}" data-wear="${wear}"></svg></li>`).join('')
+  `<li style="--c:var(--${c});--i:${i};--side:${i % 2 ? 1 : -1}"><b data-en="${en}" data-ar="${ar}"></b><span data-en="${wen}" data-ar="${war}"></span><canvas data-move="${id}" data-wear="${wear}"${i % 2 ? ' data-who="woman"' : ''}></canvas></li>`).join('')
+
+/** The time of the page, which stops while it is hidden. */
+let ms = 0
 
 /* ---------- Everything that only moves while it is on the screen ---------- */
-const actors = [...document.querySelectorAll('[data-move]')].map((el) => {
-  const { move, wear } = el.dataset
+const actors = [...document.querySelectorAll('[data-move]')].map((el) => ({ el, on: false, draw() {} }))
+const see = new IntersectionObserver((list) => list.forEach((e) => {
+  const a = actors.find((a) => a.el === e.target)
+  a.on = e.isIntersecting
+  if (a.on) a.draw(still.matches ? null : ms)
+}))
+actors.forEach((a) => { a.el.setAttribute('aria-hidden', 'true'); see.observe(a.el) })
+const redraw = () => actors.forEach((a) => a.on && a.draw(still.matches ? null : ms))
+
+/** Where 3D is not possible, the cartoon man of the film takes the robot's place. */
+function cartoon(a) {
+  const { move, wear } = a.el.dataset
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  Object.assign(el.dataset, { move, wear })
   for (const [k, v] of Object.entries({ viewBox: viewBoxOf(move), preserveAspectRatio: 'xMidYMax meet', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) el.setAttribute(k, v)
-  const draw = (ms) => (el.innerHTML = drawFigure(move, frameAt(move, ms), WEAR[wear]))
-  draw(0)
-  return { el, draw, on: false }
-})
-const see = new IntersectionObserver((list) => list.forEach((e) => (actors.find((a) => a.el === e.target).on = e.isIntersecting)))
-actors.forEach((a) => see.observe(a.el))
+  a.el.replaceWith(el)
+  see.observe(el)
+  a.el = el
+  a.draw = (ms) => (el.innerHTML = drawFigure(move, frameAt(move, ms ?? 0), WEAR[wear]))
+  a.draw(null)
+}
+// The robots are the ones of the app. They come when the reader is about to need them.
+new IntersectionObserver(([e], me) => {
+  if (!e.isIntersecting) return
+  me.disconnect()
+  import('./robot.js').then(({ start }) => {
+    const draw = start(redraw)
+    for (const a of actors) a.draw = (ms) => { const { move, wear, who = 'man' } = a.el.dataset; draw(a.el, move, who, wear, ms) }
+    redraw()
+    new ResizeObserver(redraw).observe(document.body)
+  }).catch((e) => { console.info('The cartoon is shown instead of the robot:', e.message); actors.forEach(cartoon) })
+}, { rootMargin: '150% 0px' }).observe(document.querySelector('.how'))
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 function count(ms) {
@@ -128,7 +154,7 @@ $('lang').onclick = () => {
 /* ---------- One clock for the page ---------- */
 const film = $('film')
 let last
-let ms = 0
+let drawn = 0
 let p = 0
 requestAnimationFrame(function tick(now) {
   const step = Math.min(60, now - (last ?? now))
@@ -142,7 +168,8 @@ requestAnimationFrame(function tick(now) {
     show(p, ms, still.matches)
   }
   if (!still.matches) {
-    for (const a of actors) if (a.on) a.draw(ms)
+    // 60 pictures a second are enough on faster screens.
+    if (now - drawn > 14) { drawn = now; for (const a of actors) if (a.on) a.draw(ms) }
     count(ms)
   }
   requestAnimationFrame(tick)

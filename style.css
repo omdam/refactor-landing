@@ -7,7 +7,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--ground);color:var(--ink);font:400 17px/1.5 Alexandria,system-ui,sans-serif}
 main>section{max-width:1440px;margin-inline:auto}
 main{overflow-x:clip}
-svg{display:block;overflow:visible}
+svg,canvas{display:block}
+svg{overflow:visible}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
 h1,h2{font-weight:800;letter-spacing:var(--tight);line-height:var(--lh);text-wrap:balance}
@@ -69,7 +70,7 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 .tile{border-radius:var(--round);padding:38px;height:500px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
 .tile h2{font-size:clamp(28px,2.9vw,42px);max-width:11em}
 .tile p{max-width:25em}
-.tile>svg{width:100%;flex:1;min-height:0;margin-top:auto}
+.tile>[data-move]{width:100%;flex:1;min-height:0;margin-top:auto}
 .big{font-weight:800;font-size:clamp(92px,10vw,148px);line-height:.9;letter-spacing:-.055em;font-variant-numeric:tabular-nums;direction:ltr;width:fit-content}
 .move{grid-column:span 7;background:var(--ink);color:#f3f7f2}
 .move p{color:#b5c0b8}
@@ -81,7 +82,7 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 .ring b{font-size:56px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .pace{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .pace span{display:block;margin-top:12px;font-size:19px}
-.pace svg{width:46%;height:100%;flex:none}
+.pace [data-move]{width:46%;height:100%;flex:none}
 
 .week{padding:clamp(80px,9vw,130px) var(--pad) 0}
 .week h2,.end h2{font-size:clamp(38px,4.8vw,68px)}
@@ -90,12 +91,12 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 .week li{background:var(--c);height:390px;border-radius:34px;padding:22px 18px;display:flex;flex-direction:column}
 .week b{font-size:clamp(15px,1.5vw,22px);line-height:1.3}
 .week li span{font-size:15px;margin-top:4px}
-.week svg{margin-top:auto;width:100%;height:190px}
+.week [data-move]{margin-top:auto;width:100%;height:190px}
 
 .close{padding:clamp(80px,9vw,130px) var(--pad) var(--pad)}
 .end{background:var(--green);border-radius:56px;padding:0 6%;height:500px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:32px;overflow:hidden}
 .end p{margin-top:20px;font-size:20px;max-width:26em}
-.end svg{width:100%;height:430px;align-self:end;margin-bottom:22px}
+.end [data-move]{width:100%;height:430px;align-self:end;margin-bottom:22px}
 
 /* ---------- Entrances. Only with .live, which the page's script sets ---------- */
 .w{display:inline-block;overflow:hidden;padding:.28em .06em;margin:-.28em -.06em;vertical-align:top}
@@ -107,12 +108,12 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
 
 
 /* Each athlete arrives the way his exercise moves. */
-.live .tile>svg,.live .pace svg,.live .end svg{transition:transform 1.25s .15s cubic-bezier(.16,1,.3,1)}
-.live .move>svg{transform:translateY(120%)}
-.live .rest>svg{transform:translateY(115%)}
-.live .pace svg{transform:translateX(-260%);transition-duration:1.5s;transition-timing-function:cubic-bezier(.2,.7,.3,1)}
+.live .tile>[data-move],.live .pace [data-move],.live .end [data-move]{transition:transform 1.25s .15s cubic-bezier(.16,1,.3,1)}
+.live .move>[data-move]{transform:translateY(120%)}
+.live .rest>[data-move]{transform:translateY(115%)}
+.live .pace [data-move]{transform:translateX(-260%);transition-duration:1.5s;transition-timing-function:cubic-bezier(.2,.7,.3,1)}
 .live .ring{transform:scale(.3) rotate(-120deg);transition:transform 1.2s .1s cubic-bezier(.16,1,.3,1)}
-.live .in>svg,.live .in .end svg,.live .in .pace svg,.live .in .ring{transform:none}
+.live .in>[data-move],.live .in .end [data-move],.live .in .pace [data-move],.live .in .ring{transform:none}
 .live .tile .big{transform:translateY(60%) scale(.6);transform-origin:0 100%;opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .3s}
 [dir=rtl].live .tile .big{transform-origin:100% 100%}
 .live .in .big{transform:none;opacity:1}
@@ -147,23 +148,23 @@ nav a:hover,#lang:hover{text-decoration:underline;text-underline-offset:6px}
   :root{--round:32px;--gap:12px}
   .tiles{display:flex;flex-direction:column}
   .tile{height:auto;padding:26px}
-  .tile>svg{flex:none;height:210px;margin-top:14px}
+  .tile>[data-move]{flex:none;height:210px;margin-top:14px}
   .rest{padding-bottom:0}
   .ring{width:220px;margin:14px auto 6px}
   .ring b{font-size:44px}
   .pace{height:200px;flex:none}
   .pace .big{font-size:clamp(56px,18vw,96px)}
   .pace span{font-size:15px}
-  .pace svg{width:38%}
+  .pace [data-move]{width:38%}
   .week ol{grid-template-columns:1fr;gap:8px;margin-top:28px}
   .week p{font-size:17px}
   .week li{height:92px;border-radius:26px;padding:0 20px;display:grid;grid-template-columns:1fr 100px;grid-template-rows:auto auto;align-content:center}
   .week b{font-size:19px}
   .week li span{margin-top:0}
-  .week svg{grid-column:2;grid-row:1/3;height:70px;margin:0;align-self:center}
+  .week [data-move]{grid-column:2;grid-row:1/3;height:70px;margin:0;align-self:center}
   .end{height:auto;display:flex;flex-direction:column;align-items:stretch;padding:40px 26px 0;border-radius:36px;gap:20px}
   .end p{font-size:17px;margin-top:14px}
-  .end svg{height:280px}
+  .end [data-move]{height:280px}
 }
 @media(max-width:900px){
   .bugs{gap:6px;inset-inline:6px}
