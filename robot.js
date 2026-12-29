@@ -11645,8 +11645,8 @@ var _b = {
 			nearElbow: [152, 120],
 			nearHand: [180, 122],
 			farHand: [158, 138],
-			nearFoot: [176, 190],
-			farFoot: [184, 190]
+			nearFoot: [186, 190],
+			farFoot: [186, 190]
 		}), t8(o8, {
 			shoulder: [142, 98],
 			hip: [130, 154],
@@ -11654,8 +11654,8 @@ var _b = {
 			nearElbow: [168, 119],
 			nearHand: [196, 122],
 			farHand: [160, 138],
-			nearFoot: [176, 190],
-			farFoot: [184, 190]
+			nearFoot: [186, 190],
+			farFoot: [186, 190]
 		})]
 	},
 	hurdle: {
@@ -11762,7 +11762,7 @@ var _b = {
 				tone: "frame"
 			},
 			{
-				line: [[88, 170], [146, 170]],
+				line: [[88, 170], [142, 170]],
 				width: 11,
 				tone: "pad"
 			},
@@ -11943,7 +11943,7 @@ var _b = {
 				tone: "frame"
 			},
 			{
-				line: [[100, 166], [166, 166]],
+				line: [[100, 166], [144, 166]],
 				width: 12,
 				tone: "pad"
 			},
@@ -11974,7 +11974,7 @@ var _b = {
 		frames: [r8, r8]
 	},
 	"leg-curl": {
-		beat: 1200,
+		beat: 1400,
 		gear: {
 			kind: "roller",
 			on: "ankles"
@@ -11987,7 +11987,7 @@ var _b = {
 			line: [
 				[96, 92],
 				[106, 166],
-				[166, 166]
+				[145, 166]
 			],
 			width: 12,
 			tone: "pad"
@@ -12092,6 +12092,7 @@ var _b = {
 	},
 	"hack-squat": {
 		beat: 1400,
+		gear: { kind: "sled" },
 		props: [
 			{
 				line: [[44, 50], [146, 190]],
@@ -12624,7 +12625,9 @@ function r5(e, t) {
 	let c = (n * n - r * r + s * s) / (2 * s);
 	return i.addScaledVector(o, c).addScaledVector(lx(a.pole, o).normalize(), Math.sqrt(Math.max(0, n * n - c * c)));
 }
-var i5 = (e, t = .72, n) => mx(e, (r, i) => {
+var i5 = (e, t) => {
+	e.pose.hips.setY((190 - t) * e.s + e.rig.ankle + .088 * fx(e.rig));
+}, a5 = 166.5, o5 = (e, t = .72, n) => mx(e, (r, i) => {
 	if (n && r !== n) return;
 	let [a, o] = [t5(e, r), r5(e, r)], s = o.clone().sub(a).normalize(), c = lx(Q(0, 1, 0), s).normalize();
 	return {
@@ -12635,19 +12638,19 @@ var i5 = (e, t = .72, n) => mx(e, (r, i) => {
 		pole: Q(i * .9, -.2, -1),
 		grip: .12
 	};
-}), a5 = (e, t = .25) => mx(e, (n, r) => ({
+}), s5 = (e, t = .25) => mx(e, (n, r) => ({
 	at: e.pose.hips.clone().add(Q(r * t, -.02, .1).multiplyScalar(fx(e.rig))),
 	dir: Q(0, -1, .35),
 	palm: Q(-r, 0, 0),
 	pole: Q(r * .5, 0, -1)
-})), o5 = (e, t) => mx(e, (n, r) => t && n !== t ? void 0 : {
+})), c5 = (e, t) => mx(e, (n, r) => t && n !== t ? void 0 : {
 	at: e.pose.hips.clone().add(Q(r * .185, .1, -.03).multiplyScalar(fx(e.rig))),
 	wrist: !0,
 	dir: Q(-r * .25, -.75, .7),
 	palm: Q(-r, -.15, 0),
 	pole: Q(r, .1, -.5),
 	grip: .2
-}), s5 = (e) => mx(e, (t, n) => {
+}), l5 = (e) => mx(e, (t, n) => {
 	let r = fx(e.rig), [i, a] = [gx(e), _x(e)], o = e5(e).addScaledVector(i, (-.12 - .02 * n) * r).addScaledVector(a, (.175 + .022 * n) * r);
 	return o.x = n * .02, {
 		at: o,
@@ -12657,7 +12660,7 @@ var i5 = (e, t = .72, n) => mx(e, (r, i) => {
 		pole: Q(n * .5, 0, 0).addScaledVector(i, -1).addScaledVector(a, .35),
 		grip: .1
 	};
-}), c5 = (e, t, n = .23) => mx(e, (r, i) => ({
+}), u5 = (e, t, n = .23) => mx(e, (r, i) => ({
 	at: Q(i * n * fx(e.rig), .05, t(r)),
 	wrist: !0,
 	dir: Q(-i * .08, -.06, 1),
@@ -12665,7 +12668,7 @@ var i5 = (e, t = .72, n) => mx(e, (r, i) => {
 	pole: Q(i * .5, 0, -1),
 	grip: 0
 }));
-function l5({ thigh: e, knee: t, foot: n, lean: r, arm: i, hop: a = 0 }) {
+function d5({ thigh: e, knee: t, foot: n, lean: r, arm: i, hop: a = 0 }) {
 	return (o) => {
 		let [s, c] = o.rig.leg, l = (e) => o.f.k[0] + (e === "r" ? 0 : .5);
 		hx(o, Q(0, 0, 0), r, r * .3);
@@ -12700,7 +12703,7 @@ function l5({ thigh: e, knee: t, foot: n, lean: r, arm: i, hop: a = 0 }) {
 		});
 	};
 }
-var u5 = (e, t) => (n) => {
+var f5 = (e, t) => (n) => {
 	let r = fx(n.rig), [i, a] = n.f.k, o = Math.max(i, a), s = i >= a ? "r" : "l", c = .68 * r * Math.sin(ix(o * 1.5, 0, 1) * Math.PI / 2) * e, l = c / 2 - .02;
 	hx(n, Q(0, $((n.rig.leg[0] + n.rig.leg[1]) * .992 + n.rig.ankle, .5 * r, o * o), l), 3 * o, 2), n.pose.foot = (t) => {
 		let i = t === s, a = i ? c : 0, l = i === e < 0, u = i ? Math.sin(Math.PI * o) * .07 : 0;
@@ -12712,8 +12715,8 @@ var u5 = (e, t) => (n) => {
 		up: sx(2, t * .13),
 		fore: sx(4, t * .04),
 		palm: "in"
-	})) : o5(n);
-}, d5 = (e, t, n, r, i) => mx(e, (a, o, s) => {
+	})) : c5(n);
+}, p5 = (e, t, n, r, i) => mx(e, (a, o, s) => {
 	let [c] = e.f.k, l = fx(e.rig);
 	return {
 		at: Q(o * $(...r, c) * l, s.y + $(...t, c) * l, s.z + $(...n, c) * l),
@@ -12721,7 +12724,7 @@ var u5 = (e, t) => (n) => {
 		palm: Q(0, 0, 1),
 		pole: i(o)
 	};
-}), f5 = (e, t) => (n) => px(n, (r, i) => {
+}), m5 = (e, t) => (n) => px(n, (r, i) => {
 	let a = ((e, t) => e.f.k[t === "r" ? 0 : 1])(n, r);
 	return {
 		up: sx($(3, 10, a), i * .06),
@@ -12729,7 +12732,7 @@ var u5 = (e, t) => (n) => {
 		palm: e,
 		x: t && t * fx(n.rig)
 	};
-}), p5 = {
+}), h5 = {
 	"side-plank": (e) => {
 		let t = fx(e.rig), [n] = e.f.k, { rest: r, trunk: i, leg: a, arm: o } = e.rig, s = r.upperarm_l.x, c = i + a[0] + a[1], l = o[0] + .045 + s * .97, u = Math.asin(ix((l - .14 * t) / c, 0, 1)) + $(0, .015, n), d = m8().setFromAxisAngle(Q(0, 0, 1), Math.PI / 2 - u), f = Q(-.62 * t, l, 0), p = Q(0, 1, 0).applyQuaternion(d);
 		e.pose.pelvis = e.pose.chest = e.pose.head = d, e.pose.hips = f.clone().addScaledVector(p, -i);
@@ -12809,7 +12812,7 @@ var u5 = (e, t) => (n) => {
 		hx(e, Q(0, i, 0), o, o - 28), e.pose.foot = (r) => ({
 			...n5(e.rig, ox(r) * .12 * t, -.3 * t, $(2, 44, r === "r" ? 1 - n : n)),
 			pole: Q(0, .1, 1)
-		}), c5(e, () => a * Math.cos(ax(o - 90)) + .1 * t);
+		}), u5(e, () => a * Math.cos(ax(o - 90)) + .1 * t);
 	},
 	"inch-worm": (e) => {
 		let t = fx(e.rig), { leg: n, trunk: r, arm: i } = e.rig, [a] = e.f.k, o = a / 4, s = (n[0] + n[1]) * .99, c = (i[0] + i[1]) * .985 + .07 * t * (1 - o), l = (e) => $(.3, 1.07, ix(ux(e === "r" ? [
@@ -12841,7 +12844,7 @@ var u5 = (e, t) => (n) => {
 		hx(e, _, S, S - $(20, 34, o)), e.pose.foot = (n) => ({
 			...n5(e.rig, ox(n) * .1 * t, 0, d),
 			pole: Q(0, .1, 1)
-		}), c5(e, l, .21);
+		}), u5(e, l, .21);
 	},
 	band: (e) => {
 		let t = ux([
@@ -12857,13 +12860,13 @@ var u5 = (e, t) => (n) => {
 			elbow: Q(r, 0, -.2)
 		}));
 	},
-	roller: s5,
+	roller: l5,
 	forearm: (e) => {
 		let t = fx(e.rig);
-		i5(e, .62, "l");
+		i5(e, a5), o5(e, .62, "l");
 		let n = 58.5 * e.s + e.rig.ankle;
 		mx(e, (r) => r === "l" ? void 0 : {
-			at: Q(-.2 * t, n + .112 + .043 * t, ($(183, 199, e.f.k[0]) - 150) * e.s),
+			at: Q(-.2 * t, n + .112 + .03 * t, ($(183, 199, e.f.k[0]) - 150) * e.s),
 			wrist: !0,
 			dir: Q(0, 0, 1),
 			palm: Q(1, 0, 0),
@@ -12888,8 +12891,10 @@ var u5 = (e, t) => (n) => {
 			grip: .12
 		}));
 	},
-	bench: (e) => d5(e, [.585, .165], [0, .11], [.33, .36], (e) => Q(e, -.9, .35)),
-	incline: (e) => d5(e, [.58, .16], [.02, .1], [.2, .33], (e) => Q(e, -.9, -.1)),
+	bench: (e) => p5(e, [.585, .165], [0, .11], [.33, .36], (e) => Q(e, -.9, .35)),
+	incline: (e) => {
+		i5(e, 154.5), p5(e, [.58, .16], [.02, .1], [.2, .33], (e) => Q(e, -.9, -.1));
+	},
 	skullcrusher: (e) => px(e, (t, n) => {
 		let r = ax($(4, 112, e.f.k[0]));
 		return {
@@ -12909,18 +12914,20 @@ var u5 = (e, t) => (n) => {
 			x: .23 * fx(e.rig)
 		};
 	}),
-	"seated-row": (e) => mx(e, (t, n, r) => {
-		let [i] = e.f.k, a = fx(e.rig);
-		return {
-			at: Q(n * .15 * a, r.y + $(-.2, -.3, i) * a, r.z + $(.54, .2, i) * a),
-			dir: Q(0, $(-.3, .05, i), 1),
-			palm: Q(0, -1, 0),
-			pole: Q(n * .45, -1, -.8)
-		};
-	}),
+	"seated-row": (e) => {
+		i5(e, 164.5), mx(e, (t, n, r) => {
+			let [i] = e.f.k, a = fx(e.rig);
+			return {
+				at: Q(n * .15 * a, r.y + $(-.2, -.3, i) * a, r.z + $(.54, .2, i) * a),
+				dir: Q(0, $(-.3, .05, i), 1),
+				palm: Q(0, -1, 0),
+				pole: Q(n * .45, -1, -.8)
+			};
+		});
+	},
 	pulldown: (e) => {
 		let [t] = e.f.k, n = fx(e.rig);
-		e.pose.chest = h8(ax($(2, -12, t))), e.pose.head = h8(ax($(-14, -4, t)));
+		i5(e, a5), e.pose.chest = h8(ax($(2, -12, t))), e.pose.head = h8(ax($(-14, -4, t)));
 		let r = e5(e);
 		mx(e, (e, i) => ({
 			at: Q(i * .43 * n, r.y + $(.6, 0, t) * n, r.z + $(.1, .19, t) * n),
@@ -12944,8 +12951,9 @@ var u5 = (e, t) => (n) => {
 		};
 	}),
 	"back-extension": (e) => {
+		i5(e, 160);
 		let t = $(-16, 38, e.f.k[0]);
-		e.pose.pelvis = h8(ax(t * .35)), e.pose.chest = h8(ax(t)), e.pose.head = h8(ax(t * .55)), s5(e);
+		e.pose.pelvis = h8(ax(t * .35)), e.pose.chest = h8(ax(t)), e.pose.head = h8(ax(t * .55)), l5(e);
 	},
 	overhead: (e) => mx(e, (t, n, r) => {
 		let [i] = e.f.k, a = fx(e.rig);
@@ -12958,7 +12966,7 @@ var u5 = (e, t) => (n) => {
 	}),
 	"single-press": (e) => {
 		let [t] = e.f.k, n = fx(e.rig);
-		o5(e, "l"), mx(e, (e, r, i) => e === "l" ? void 0 : {
+		c5(e, "l"), mx(e, (e, r, i) => e === "l" ? void 0 : {
 			at: Q(i.x + r * $(-.02, .13, t) * n, i.y + $(.62, .1, t) * n, .05),
 			dir: Q(0, 1, 0),
 			palm: Q(0, 0, 1),
@@ -12998,9 +13006,9 @@ var u5 = (e, t) => (n) => {
 		fore: cx(4, t, .08),
 		palm: "in"
 	})),
-	curl: f5("supine"),
-	"barbell-curl": f5("supine", .1),
-	"reverse-curl": f5("prone", .2),
+	curl: m5("supine"),
+	"barbell-curl": m5("supine", .1),
+	"reverse-curl": m5("prone", .2),
 	kickback: (e) => px(e, (t, n) => {
 		let [r] = e.f.k;
 		return {
@@ -13011,7 +13019,9 @@ var u5 = (e, t) => (n) => {
 		};
 	}),
 	"wrist-curl": (e) => {
-		let t = fx(e.rig), n = ax($(-48, 40, e.f.k[0]));
+		let t = fx(e.rig);
+		i5(e, a5);
+		let n = ax($(-48, 40, e.f.k[0]));
 		mx(e, (r, i) => {
 			let [a, o] = [t5(e, r), r5(e, r)], s = o.clone().sub(a).normalize(), c = lx(Q(0, 1, 0), s).normalize();
 			return {
@@ -13079,13 +13089,17 @@ var u5 = (e, t) => (n) => {
 		}));
 	},
 	"leg-curl": (e) => {
-		let t = e.pose.foot;
-		e.pose.foot = (e) => ({
-			...t(e),
-			pole: Q(ox(e) * .08, 1, .35)
-		}), a5(e, .235);
+		i5(e, 160), e.pose.hips.z -= .03;
+		let [t, n] = e.rig.leg, r = $(76, -10, e.f.k[0]);
+		e.pose.foot = (i) => ({
+			at: t5(e, i).addScaledVector(sx(91), t).addScaledVector(sx(r), n),
+			q: h8(ax(-r * .85)),
+			pole: Q(0, 1, .2)
+		}), s5(e, .235);
 	},
-	abductor: (e) => a5(e, .27),
+	abductor: (e) => {
+		i5(e, 162), s5(e, .27);
+	},
 	calf: (e) => {
 		let t = fx(e.rig), [n] = e.f.k, r = $(-14, 44, n), i = n5(e.rig, 0, 0, r, 0, .09);
 		e.pose.foot = (n) => ({
@@ -13100,11 +13114,13 @@ var u5 = (e, t) => (n) => {
 			pole: Q(n * .5, -1, -.2)
 		}));
 	},
-	"wall-squat": (e) => i5(e),
-	rest: (e) => i5(e, .8),
-	lunge: u5(1, !0),
-	"free-lunge": u5(-1, !1),
-	walk: l5({
+	"wall-squat": (e) => o5(e),
+	rest: (e) => {
+		i5(e, a5), o5(e, .8);
+	},
+	lunge: f5(1, !0),
+	"free-lunge": f5(-1, !1),
+	walk: d5({
 		thigh: [
 			24,
 			18,
@@ -13142,7 +13158,7 @@ var u5 = (e, t) => (n) => {
 			14
 		]
 	}),
-	run: l5({
+	run: d5({
 		thigh: [
 			46,
 			34,
@@ -13181,7 +13197,7 @@ var u5 = (e, t) => (n) => {
 		],
 		hop: .05
 	}),
-	"high-knees": l5({
+	"high-knees": d5({
 		thigh: [
 			96,
 			62,
@@ -13292,32 +13308,32 @@ var u5 = (e, t) => (n) => {
 	}
 }, 
 // src/athlete/moves.ts
-m5 = {
+g5 = {
 	front: !0,
 	yaw: .35
-}, h5 = {
-	overhead: m5,
+}, _5 = {
+	overhead: g5,
 	"single-press": {
-		...m5,
+		...g5,
 		one: "r"
 	},
-	lateral: m5,
+	lateral: g5,
 	"front-raise": {
-		...m5,
+		...g5,
 		yaw: .6
 	},
-	shrug: m5,
+	shrug: g5,
 	sumo: {
-		...m5,
+		...g5,
 		single: !0
 	},
 	abductor: {
-		...m5,
+		...g5,
 		sit: .44
 	},
-	jack: m5,
+	jack: g5,
 	"side-step": {
-		...m5,
+		...g5,
 		yaw: .5
 	},
 	"side-plank": {
@@ -13329,17 +13345,17 @@ m5 = {
 	"butt-kick": { yaw: .7 },
 	"hip-thrust": { anchor: "shoulder" }
 };
-function g5(e, t, [n, r], i) {
+function e7(e, t, [n, r], i) {
 	let a = t[0] - e[0], o = t[1] - e[1], s = Math.min(Math.hypot(a, o) || 1, n + r - .5), c = Math.hypot(a, o) || 1, l = (n * n - r * r + s * s) / (2 * s), u = Math.sqrt(Math.max(0, n * n - l * l)) * i;
 	return [e[0] + a / c * l - o / c * u, e[1] + o / c * l + a / c * u];
 }
-var _5 = (e, t, n) => {
+var t7 = (e, t, n) => {
 	let [r, i] = [t[0] - e[0], t[1] - e[1]], a = ((n[0] - e[0]) * r + (n[1] - e[1]) * i) / (r * r + i * i || 1);
 	return [n[0] - e[0] - r * a, n[1] - e[1] - i * a];
-}, e7 = (e) => (e.leg[0] + e.leg[1]) / 75.2, t7 = (e, t, [n, r]) => [(n - 150) * t, (190 - r) * t + e.ankle];
-function n7(e, t, n) {
-	let r = h5[e] ?? {}, { front: i, reach: a = n.rest.upperarm_l.x + .02, stance: o = .1, flare: s = .3 } = r, c = e7(n), l = (e, t, n = 0) => i ? Q(e, t, n) : Q(n, t, e), u = (e, t = 0) => {
-		let [r, i] = t7(n, c, e);
+}, n7 = (e) => (e.leg[0] + e.leg[1]) / 75.2, r7 = (e, t, [n, r]) => [(n - 150) * t, (190 - r) * t + e.ankle];
+function i7(e, t, n) {
+	let r = _5[e] ?? {}, { front: i, reach: a = n.rest.upperarm_l.x + .02, stance: o = .1, flare: s = .3 } = r, c = n7(n), l = (e, t, n = 0) => i ? Q(e, t, n) : Q(n, t, e), u = (e, t = 0) => {
+		let [r, i] = r7(n, c, e);
 		return l(r, i, t);
 	}, d = t.shoulder[0] - t.hip[0], f = t.hip[1] - t.shoulder[1], p = Math.hypot(d, f), m = i ? m8().setFromAxisAngle(Q(0, 0, 1), Math.atan2(-d, f)) : h8(Math.atan2(d, f)), h = r.anchor === "shoulder" ? u(t.shoulder).sub(l(d / p, f / p).multiplyScalar(n.trunk)) : u(t.hip), g = i ? m.clone().multiply(h8(.03)) : h8(t.tilt * Math.PI / 180), _ = p8[e].gear?.kind, v = {
 		hips: h,
@@ -13348,7 +13364,7 @@ function n7(e, t, n) {
 		head: g,
 		shrug: t.shrug,
 		foot(e) {
-			let n = e === "r", a = n ? -1 : 1, s = n ? t.nearFoot : t.farFoot, l = (n ? t.nearKnee : t.farKnee) ?? g5(t.hip, s, [41, 41], n ? t.bend.nearLeg : t.bend.farLeg), [d, f] = _5(t.hip, s, l), p = (n ? t.nearToe : t.farToe) ?? [1, 0];
+			let n = e === "r", a = n ? -1 : 1, s = n ? t.nearFoot : t.farFoot, l = (n ? t.nearKnee : t.farKnee) ?? e7(t.hip, s, [41, 41], n ? t.bend.nearLeg : t.bend.farLeg), [d, f] = t7(t.hip, s, l), p = (n ? t.nearToe : t.farToe) ?? [1, 0];
 			if (r.sit) return {
 				at: u(s, r.sit),
 				pole: Q(a * .1, 1, .3),
@@ -13368,7 +13384,7 @@ function n7(e, t, n) {
 			};
 		},
 		hand(e, n) {
-			let o = e === "r", d = o ? -1 : 1, f = o ? t.nearHand : t.farHand, p = (o ? t.nearElbow : t.farElbow) ?? g5(t.shoulder, f, [30, 28], o ? t.bend.nearArm : t.bend.farArm), [m, g] = _5(t.shoulder, f, p), v = r.hands ?? "shoulder", y = u(f, d * a);
+			let o = e === "r", d = o ? -1 : 1, f = o ? t.nearHand : t.farHand, p = (o ? t.nearElbow : t.farElbow) ?? e7(t.shoulder, f, [30, 28], o ? t.bend.nearArm : t.bend.farArm), [m, g] = t7(t.shoulder, f, p), v = r.hands ?? "shoulder", y = u(f, d * a);
 			if (v === "shoulder" || v === "floor") {
 				let e = (f[0] - t.shoulder[0]) * c, r = (t.shoulder[1] - f[1]) * c;
 				i ? y.set(n.x + e, n.y + r + (t.shrug ?? 0) * .02, (t.out ?? 0) * c) : y.set(d * a, v === "floor" && f[1] > 180 ? .05 : n.y + r, n.z + e);
@@ -13391,16 +13407,16 @@ function n7(e, t, n) {
 			};
 		}
 	};
-	return p5[e]?.({
+	return h5[e]?.({
 		rig: n,
 		f: t,
 		s: c,
 		pose: v
 	}), v;
 }
-var r7 = (e) => e.tone === "pad";
+var a7 = (e) => e.tone === "pad";
 // node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
-function i7(e, t = !1) {
+function o7(e, t = !1) {
 	let n = e[0].index !== null, r = new Set(Object.keys(e[0].attributes)), i = new Set(Object.keys(e[0].morphAttributes)), a = {}, o = {}, s = e[0].morphTargetsRelative, c = new eu();
 	c.morphTargetsRelative = s;
 	let l = 0;
@@ -13437,7 +13453,7 @@ function i7(e, t = !1) {
 		c.setIndex(n);
 	}
 	for (let e in a) {
-		let t = a7(a[e]);
+		let t = s7(a[e]);
 		if (!t) return console.error("THREE.BufferGeometryUtils: .mergeGeometries() failed while trying to merge the " + e + " attribute."), null;
 		c.setAttribute(e, t);
 	}
@@ -13448,7 +13464,7 @@ function i7(e, t = !1) {
 			for (let n = 0; n < t; ++n) {
 				let t = [];
 				for (let r = 0; r < o[e].length; ++r) t.push(o[e][r][n]);
-				let r = a7(t);
+				let r = s7(t);
 				if (!r) return console.error("THREE.BufferGeometryUtils: .mergeGeometries() failed while trying to merge the " + e + " morphAttribute."), null;
 				c.morphAttributes[e].push(r);
 			}
@@ -13456,7 +13472,7 @@ function i7(e, t = !1) {
 	}
 	return c;
 }
-function a7(e) {
+function s7(e) {
 	let t, n, r, i = -1, a = 0;
 	for (let o = 0; o < e.length; ++o) {
 		let s = e[o];
@@ -13482,7 +13498,7 @@ function a7(e) {
 	return i !== void 0 && (s.gpuType = i), s;
 }
 new Int32Array((/* @__PURE__ */ new Float64Array(1)).buffer);
-var o7 = {
+var c7 = {
 	man: {
 		names: /* @__PURE__ */ "Root.pelvis.spine_01.spine_02.spine_03.clavicle_l.upperarm_l.lowerarm_l.hand_l.index_01_l.index_02_l.index_03_l.middle_01_l.middle_02_l.middle_03_l.pinky_01_l.pinky_02_l.pinky_03_l.ring_01_l.ring_02_l.ring_03_l.thumb_01_l.thumb_02_l.thumb_03_l.clavicle_r.upperarm_r.lowerarm_r.hand_r.index_01_r.index_02_r.index_03_r.middle_01_r.middle_02_r.middle_03_r.pinky_01_r.pinky_02_r.pinky_03_r.ring_01_r.ring_02_r.ring_03_r.thumb_01_r.thumb_02_r.thumb_03_r.neck_01.head.thigh_l.calf_l.foot_l.ball_l.thigh_r.calf_r.foot_r.ball_r".split("."),
 		parents: [
@@ -14141,10 +14157,10 @@ var o7 = {
 	}
 }, 
 // src/athlete/robot.ts
-s7 = {
+l7 = {
 	man: "#b8f7c0",
 	woman: "#ffd3b0"
-}, c7 = [
+}, u7 = [
 	"shell",
 	"accent",
 	"dark",
@@ -14152,7 +14168,7 @@ s7 = {
 	"light",
 	"screen"
 ];
-function l7(e, t, n, { front: r = Q(0, 0, 1), n: i = 2.4, soft: a = .02, seg: o = 30, rows: s = 10 } = {}) {
+function d7(e, t, n, { front: r = Q(0, 0, 1), n: i = 2.4, soft: a = .02, seg: o = 30, rows: s = 10 } = {}) {
 	let c = t.clone().sub(e), l = c.length();
 	c.normalize();
 	let u = r.clone().addScaledVector(c, -r.dot(c)).normalize(), d = Q().crossVectors(c, u), f = (e) => {
@@ -14218,7 +14234,7 @@ function l7(e, t, n, { front: r = Q(0, 0, 1), n: i = 2.4, soft: a = .02, seg: o 
 	let y = new eu();
 	return y.setAttribute("position", new il(g, 3)), y.setIndex(v), y.computeVertexNormals(), y;
 }
-var u7 = (e, t, n, r, i = .008) => l7(e.clone().addScaledVector(t, -r), e.clone().addScaledVector(t, r), [[
+var f7 = (e, t, n, r, i = .008) => d7(e.clone().addScaledVector(t, -r), e.clone().addScaledVector(t, r), [[
 	0,
 	n,
 	n
@@ -14231,25 +14247,25 @@ var u7 = (e, t, n, r, i = .008) => l7(e.clone().addScaledVector(t, -r), e.clone(
 	soft: i,
 	rows: 2,
 	front: Math.abs(t.z) > .9 ? Q(0, 1, 0) : Q(0, 0, 1)
-}), d7 = ({ r: e, n: t }, n, r, i = 1) => {
+}), p7 = ({ r: e, n: t }, n, r, i = 1) => {
 	let a = Q(Math.sin(n) * Math.cos(r), Math.sin(r), Math.cos(n) * Math.cos(r)), o = (Math.abs(a.x / e.x) ** t + Math.abs(a.y / e.y) ** t + Math.abs(a.z / e.z) ** t) ** (-1 / t), s = a.multiplyScalar(o * i), c = 1 - e.chin * mr.smoothstep(-s.y, 0, e.y);
 	return s.x *= c, s.z *= 1 - e.chin * .5 * mr.smoothstep(-s.y, 0, e.y), s;
 };
-function f7(e, t = 1) {
+function m7(e, t = 1) {
 	let n = new em(1, 48, 32), r = n.attributes.position;
 	for (let n = 0; n < r.count; n++) {
 		let [i, a, o] = [
 			r.getX(n),
 			r.getY(n),
 			r.getZ(n)
-		], s = d7(e, Math.atan2(i, o), Math.asin(mr.clamp(a, -1, 1)), t);
+		], s = p7(e, Math.atan2(i, o), Math.asin(mr.clamp(a, -1, 1)), t);
 		r.setXYZ(n, s.x, s.y, s.z);
 	}
 	return n.computeVertexNormals(), n;
 }
-function p7(e, [t, n], [r, i], a, o = 4.5) {
+function h7(e, [t, n], [r, i], a, o = 4.5) {
 	let [s, c] = [10, 56], l = [], u = [], d = [], f = (a, o, s) => {
-		let c = d7(e, t + a * r, n + o * i, s);
+		let c = p7(e, t + a * r, n + o * i, s);
 		l.push(c.x, c.y, c.z), u.push((a + 1) / 2, (o + 1) / 2);
 	};
 	for (let e = 0; e <= s + 1; e++) for (let t = 0; t < c; t++) {
@@ -14263,7 +14279,7 @@ function p7(e, [t, n], [r, i], a, o = 4.5) {
 	let p = new eu();
 	return p.setAttribute("position", new il(l, 3)), p.setAttribute("uv", new il(u, 2)), p.setIndex(d), p.computeVertexNormals(), p;
 }
-var m7 = class {
+var g7 = class {
 	who;
 	c = Object.assign(document.createElement("canvas"), {
 		width: 512,
@@ -14278,7 +14294,7 @@ var m7 = class {
 		let n = e.toFixed(2) + t;
 		if (n === this.key) return;
 		this.key = n;
-		let r = this.c.getContext("2d"), i = s7[this.who], a = this.who === "man";
+		let r = this.c.getContext("2d"), i = l7[this.who], a = this.who === "man";
 		r.fillStyle = "#070a09", r.fillRect(0, 0, 512, 360), r.fillStyle = r.strokeStyle = i, r.lineCap = "round";
 		let [o, s] = a ? [58, 96] : [62, 104];
 		for (let n of [-1, 1]) {
@@ -14304,20 +14320,20 @@ var m7 = class {
 		}
 		r.lineWidth = 15, r.beginPath(), t === "push" ? (r.moveTo(222, 266), r.lineTo(290, 266)) : r.arc(256, 226, a ? 50 : 46, .22 * Math.PI, .78 * Math.PI), r.stroke(), this.map.needsUpdate = !0;
 	}
-}, h7 = .0125, g7 = (e) => (1 - Math.cos(Math.PI * e)) / 2;
-function _7(e, t) {
+}, _7 = .0125, e9 = (e) => (1 - Math.cos(Math.PI * e)) / 2;
+function t9(e, t) {
 	let { frames: n, beat: r, loop: i } = p8[e], a = n.length, o = t / r;
 	if (i) {
-		let e = gb(n[Math.floor(o) % a], n[(Math.floor(o) + 1) % a], i === "soft" ? g7(o % 1) : o % 1);
+		let e = gb(n[Math.floor(o) % a], n[(Math.floor(o) + 1) % a], i === "soft" ? e9(o % 1) : o % 1);
 		return i === "soft" ? e : {
 			...e,
 			k: [o % a / a, o % a / a]
 		};
 	}
 	let s = (a - 1) * 2, c = o % s, l = (e) => n[e < a ? e : s - e];
-	return gb(l(Math.floor(c)), l(Math.floor(c) + 1), g7(c % 1));
+	return gb(l(Math.floor(c)), l(Math.floor(c) + 1), e9(c % 1));
 }
-var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Math.cos(e9), Math.sin(e9), Math.cos(e) * Math.cos(e9)), r9 = class {
+var n9 = .12, r9 = new mg(-1, 1, 1, -1, .1, 30), i9 = (e) => Q(Math.sin(e) * Math.cos(n9), Math.sin(n9), Math.cos(e) * Math.cos(n9)), a9 = class {
 	canvas;
 	gl;
 	scene = new ns();
@@ -14361,7 +14377,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 	person(e) {
 		let t = this.people.get(e);
 		return t || this.people.set(e, t = function(e) {
-			let t = e === "man", n = o7[e], r = n.rest.map(([e, t, n]) => Q(e, t, n));
+			let t = e === "man", n = c7[e], r = n.rest.map(([e, t, n]) => Q(e, t, n));
 			{
 				let e = n.names, i = r, a = t ? 1 : .86, o = (t) => i[e.indexOf(t)];
 				for (let e of ["l", "r"]) {
@@ -14417,12 +14433,12 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 			let i = Object.fromEntries(n.names.map((e, t) => [e, r[t]])), a = n.names.map((e, t) => {
 				let i = new sf();
 				return i.name = e, i.position.copy(r[t]), n.parents[t] >= 0 && i.position.sub(r[n.parents[t]]), i;
-			}), o = Object.fromEntries(a.map((e) => [e.name, e])), s = new Map(c7.map((e) => [e, []])), c = (e, t, r, a) => {
+			}), o = Object.fromEntries(a.map((e) => [e.name, e])), s = new Map(u7.map((e) => [e, []])), c = (e, t, r, a) => {
 				a && t.translate(i[e].x + a.x, i[e].y + a.y, i[e].z + a.z);
 				let o = t.attributes.position.count, c = n.names.indexOf(e);
 				t.setAttribute("skinIndex", new tl(Uint8Array.from({ length: o * 4 }, (e, t) => t % 4 ? 0 : c), 4)), t.setAttribute("skinWeight", new il(Float32Array.from({ length: o * 4 }, (e, t) => t % 4 ? 0 : 1), 4)), t.attributes.uv || t.setAttribute("uv", new il(new Float32Array(o * 2), 2)), s.get(r).push(t);
 			}, l = (e, t, n) => e.clone().lerp(t, n), u = i.thigh_l.y, d = i.upperarm_l.y, [f, p] = t ? [0, .19] : [.012, .142];
-			c("spine_03", l7(Q(0, i.spine_03.y - .005, f), Q(0, d + (t ? .062 : .05), f - .012), t ? [
+			c("spine_03", d7(Q(0, i.spine_03.y - .005, f), Q(0, d + (t ? .062 : .05), f - .012), t ? [
 				[
 					0,
 					.112,
@@ -14471,7 +14487,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 			], {
 				n: t ? 3 : 2.5,
 				soft: .04
-			}), "shell"), c("spine_03", l7(Q(0, d - (t ? .015 : .012), f - .004), Q(0, d + (t ? .07 : .057), f - .012), t ? [
+			}), "shell"), c("spine_03", d7(Q(0, d - (t ? .015 : .012), f - .004), Q(0, d + (t ? .07 : .057), f - .012), t ? [
 				[
 					0,
 					.192,
@@ -14508,7 +14524,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				soft: .035
 			}), "accent");
 			let m = l(i.spine_03, i.upperarm_l, .5).y, h = f + (t ? .12 : .106);
-			c("spine_03", l7(Q(-.05, m, h), Q(.05, m, h), [[
+			c("spine_03", d7(Q(-.05, m, h), Q(.05, m, h), [[
 				0,
 				.013,
 				.02
@@ -14526,7 +14542,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				-1,
 				0,
 				1
-			]) c("spine_03", l7(Q(e * .028 - .009, m, h + .012), Q(e * .028 + .009, m, h + .012), [[
+			]) c("spine_03", d7(Q(e * .028 - .009, m, h + .012), Q(e * .028 + .009, m, h + .012), [[
 				0,
 				.004,
 				.008
@@ -14548,7 +14564,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				"spine_03"
 			].forEach((e, n) => {
 				let r = g + (_ - g) * n / 4, i = t ? .098 : .074;
-				c(e, l7(Q(0, r - .022, f), Q(0, r + .022, f), [
+				c(e, d7(Q(0, r - .022, f), Q(0, r + .022, f), [
 					[
 						0,
 						i,
@@ -14569,7 +14585,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					n: 2.3,
 					rows: 6
 				}), "dark");
-			}), c("pelvis", l7(Q(0, u - .075, f - .004), Q(0, u + .085, f), t ? [
+			}), c("pelvis", d7(Q(0, u - .075, f - .004), Q(0, u + .085, f), t ? [
 				[
 					0,
 					.09,
@@ -14604,7 +14620,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 			], {
 				n: 2.7,
 				soft: .03
-			}), "accent"), c("neck_01", l7(i.neck_01.clone().add(Q(0, -.03, 0)), i.head.clone().add(Q(0, .03, -.015)), [[
+			}), "accent"), c("neck_01", d7(i.neck_01.clone().add(Q(0, -.03, 0)), i.head.clone().add(Q(0, .03, -.015)), [[
 				0,
 				.062,
 				.06
@@ -14626,10 +14642,10 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					chin: t ? .06 : .16
 				}
 			}, y = Q(0, t ? .074 : .07, .004);
-			c("head", f7(v), "shell", y), c("head", p7(v, [0, -.04], [.92, t ? .5 : .56], 1.03), "screen", y);
+			c("head", m7(v), "shell", y), c("head", h7(v, [0, -.04], [.92, t ? .5 : .56], 1.03), "screen", y);
 			for (let e of [-1, 1]) {
 				let n = y.clone().add(Q(e * v.r.x * .985, -.004, -.008));
-				c("head", u7(n, Q(1, 0, 0), t ? .038 : .034, .016), "accent", Q()), c("head", u7(n.clone().add(Q(e * .014, 0, 0)), Q(1, 0, 0), t ? .02 : .017, .008, .004), "dark", Q());
+				c("head", f7(n, Q(1, 0, 0), t ? .038 : .034, .016), "accent", Q()), c("head", f7(n.clone().add(Q(e * .014, 0, 0)), Q(1, 0, 0), t ? .02 : .017, .008, .004), "dark", Q());
 			}
 			if (t) c("head", function(e, t, n, r, i) {
 				let [a, o] = [64, 6], s = [], c = [], l = [
@@ -14644,10 +14660,10 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				for (let [i, o] of l) for (let c = 0; c < a; c++) {
 					let l = c / a * Math.PI * 2, u = .6;
 					for (let a = 0; a < 24; a++) {
-						let a = d7(e, l, u, o);
+						let a = p7(e, l, u, o);
 						u += (t + a.z * n + i * r - a.y) * 5;
 					}
-					let d = d7(e, l, u, o);
+					let d = p7(e, l, u, o);
 					s.push(d.x, d.y, d.z);
 				}
 				for (let e = 0; e < o; e++) for (let t = 0; t < a; t++) {
@@ -14656,7 +14672,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				}
 				let u = new eu();
 				return u.setAttribute("position", new il(s, 3)), u.setIndex(c), u.computeVertexNormals(), u;
-			}(v, .077, .1, .0165, 1.05), "accent", y), c("head", p7(v, [0, -.92], [1.15, .3], 1.035, 3), "dark", y);
+			}(v, .077, .1, .0165, 1.05), "accent", y), c("head", h7(v, [0, -.92], [1.15, .3], 1.035, 3), "dark", y);
 			else {
 				let e = [
 					[
@@ -14685,12 +14701,12 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 						-.17
 					]
 				].map((e) => Q(...e).add(y));
-				c("head", u7(e[0].clone().lerp(e[1], .35), e[1].clone().sub(e[0]).normalize(), .024, .012), "dark", Q()), [
+				c("head", f7(e[0].clone().lerp(e[1], .35), e[1].clone().sub(e[0]).normalize(), .024, .012), "dark", Q()), [
 					.03,
 					.036,
 					.034,
 					.026
-				].forEach((t, n) => c("tail", l7(e[n].clone().lerp(e[n + 1], n ? .04 : .45), e[n + 1].clone().lerp(e[n], n < 3 ? -.1 : -.12), [
+				].forEach((t, n) => c("tail", d7(e[n].clone().lerp(e[n + 1], n ? .04 : .45), e[n + 1].clone().lerp(e[n], n < 3 ? -.1 : -.12), [
 					[
 						0,
 						t * .8,
@@ -14710,7 +14726,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					soft: .014,
 					n: 2.2,
 					front: Q(0, 0, 1)
-				}), "accent", i.head.clone().sub(i.tail))), c("head", p7(v, [0, .86], [.95, .24], 1.05, 2.6), "accent", y);
+				}), "accent", i.head.clone().sub(i.tail))), c("head", h7(v, [0, .86], [.95, .24], 1.05, 2.6), "accent", y);
 			}
 			for (let e of ["l", "r"]) {
 				let n = (t) => i[`${t}_${e}`], r = t ? 1 : .8, a = Q(0, .25, 1), [o, s, u] = [
@@ -14718,7 +14734,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					n("lowerarm"),
 					n("hand")
 				], d = s.clone().sub(o).normalize(), f = Q().crossVectors(d, a).normalize();
-				c(`upperarm_${e}`, l7(o.clone().addScaledVector(d, -.05 * r), o.clone().addScaledVector(d, .075 * r), [
+				c(`upperarm_${e}`, d7(o.clone().addScaledVector(d, -.05 * r), o.clone().addScaledVector(d, .075 * r), [
 					[
 						0,
 						.05 * r,
@@ -14738,7 +14754,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					front: a,
 					n: 2.4,
 					soft: .034 * r
-				}), "accent"), c(`upperarm_${e}`, l7(l(o, s, .18), l(o, s, .86), [
+				}), "accent"), c(`upperarm_${e}`, d7(l(o, s, .18), l(o, s, .86), [
 					[
 						0,
 						.046 * r,
@@ -14757,7 +14773,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				], {
 					front: a,
 					soft: .016
-				}), "shell"), c(`lowerarm_${e}`, u7(s, f, .037 * r, .041 * r), "dark"), c(`lowerarm_${e}`, l7(l(s, u, .12), l(s, u, .93), [
+				}), "shell"), c(`lowerarm_${e}`, f7(s, f, .037 * r, .041 * r), "dark"), c(`lowerarm_${e}`, d7(l(s, u, .12), l(s, u, .93), [
 					[
 						0,
 						.042 * r,
@@ -14776,7 +14792,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				], {
 					front: a,
 					soft: .016
-				}), "shell"), c(`lowerarm_${e}`, l7(l(s, u, .74), l(s, u, .88), [[
+				}), "shell"), c(`lowerarm_${e}`, d7(l(s, u, .74), l(s, u, .88), [[
 					0,
 					.0455 * r,
 					.047 * r
@@ -14790,7 +14806,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					rows: 3
 				}), "accent");
 				let p = `hand_${e}`, m = n("index_01").clone().lerp(n("pinky_01"), .5), h = n("index_01").clone().sub(n("pinky_01")).normalize(), g = Q().crossVectors(m.clone().sub(u), h).normalize(), _ = t ? 1 : .84;
-				c(p, l7(u.clone().lerp(m, -.12), u.clone().lerp(m, 1.02), [
+				c(p, d7(u.clone().lerp(m, -.12), u.clone().lerp(m, 1.02), [
 					[
 						0,
 						.027 * _,
@@ -14823,7 +14839,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					3
 				]) {
 					let i = n(`${t}_0${r}`), a = r < 3 ? n(`${t}_0${r + 1}`) : i.clone().add(i.clone().sub(n(`${t}_02`)).multiplyScalar(.95)), o = (t === "thumb" ? .0142 : t === "pinky" ? .0108 : .0118) * _ * (1.05 - .05 * r);
-					c(`${t}_0${r}_${e}`, l7(i.clone().lerp(a, -.12), a.clone().lerp(i, -.02), [[
+					c(`${t}_0${r}_${e}`, d7(i.clone().lerp(a, -.12), a.clone().lerp(i, -.02), [[
 						0,
 						o,
 						o
@@ -14845,7 +14861,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					n("foot"),
 					n("ball")
 				], S = t ? 1 : .92;
-				c(`thigh_${e}`, l7(l(v, y, -.13), l(v, y, .4), [
+				c(`thigh_${e}`, d7(l(v, y, -.13), l(v, y, .4), [
 					[
 						0,
 						.066 * S,
@@ -14865,7 +14881,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				], {
 					n: 2.5,
 					soft: .03
-				}), "accent"), c(`thigh_${e}`, l7(l(v, y, .2), l(v, y, .88), [
+				}), "accent"), c(`thigh_${e}`, d7(l(v, y, .2), l(v, y, .88), [
 					[
 						0,
 						.074 * S,
@@ -14885,7 +14901,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				], {
 					n: 2.5,
 					soft: .024
-				}), "shell"), c(`calf_${e}`, u7(y, Q(1, 0, 0), .047 * S, .05 * S, .012), "dark"), c(`calf_${e}`, l7(y.clone().add(Q(0, .052, .034 * S)), y.clone().add(Q(0, -.055, .036 * S)), [
+				}), "shell"), c(`calf_${e}`, f7(y, Q(1, 0, 0), .047 * S, .05 * S, .012), "dark"), c(`calf_${e}`, d7(y.clone().add(Q(0, .052, .034 * S)), y.clone().add(Q(0, -.055, .036 * S)), [
 					[
 						0,
 						.03 * S,
@@ -14904,7 +14920,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				], {
 					n: 2.4,
 					soft: .018
-				}), "accent"), c(`calf_${e}`, l7(l(y, b, .11), l(y, b, .9), [
+				}), "accent"), c(`calf_${e}`, d7(l(y, b, .11), l(y, b, .9), [
 					[
 						0,
 						.05 * S,
@@ -14924,8 +14940,8 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				], {
 					n: 2.5,
 					soft: .02
-				}), "shell"), c(`foot_${e}`, u7(b.clone().add(Q(0, .004, 0)), Q(1, 0, 0), .034 * S, .036 * S), "dark");
-				let C = b.x, w = x.z - b.z, T = (e, t, n) => l7(Q(C, .043, e), Q(C, .043, t), n, {
+				}), "shell"), c(`foot_${e}`, f7(b.clone().add(Q(0, .004, 0)), Q(1, 0, 0), .034 * S, .036 * S), "dark");
+				let C = b.x, w = x.z - b.z, T = (e, t, n) => d7(Q(C, .043, e), Q(C, .043, t), n, {
 					front: Q(0, 1, 0),
 					n: 3,
 					soft: .022
@@ -14968,7 +14984,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 						.021,
 						-.007
 					]
-				]), "accent"), c(`foot_${e}`, l7(Q(C, .01, b.z - .08), Q(C, .01, x.z + .012), [
+				]), "accent"), c(`foot_${e}`, d7(Q(C, .01, b.z - .08), Q(C, .01, x.z + .012), [
 					[
 						0,
 						.04 * S,
@@ -14988,7 +15004,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					front: Q(0, 1, 0),
 					n: 4,
 					soft: .01
-				}), "sole"), c(`ball_${e}`, l7(Q(C, .01, x.z + .006), Q(C, .01, x.z + w * .72), [
+				}), "sole"), c(`ball_${e}`, d7(Q(C, .01, x.z + .006), Q(C, .01, x.z + w * .72), [
 					[
 						0,
 						.054 * S,
@@ -15010,7 +15026,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					soft: .01
 				}), "sole");
 			}
-			let b = new m7(e), x = () => new dm({ roughness: .3 }), S = {
+			let b = new g7(e), x = () => new dm({ roughness: .3 }), S = {
 				shell: x(),
 				accent: x(),
 				dark: new dm({
@@ -15020,7 +15036,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				sole: new dm({ roughness: .9 }),
 				light: new dm({
 					color: "#000",
-					emissive: s7[e],
+					emissive: l7[e],
 					emissiveIntensity: 1.1
 				}),
 				screen: new dm({
@@ -15029,7 +15045,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 					emissive: "#fff",
 					emissiveMap: b.map
 				})
-			}, C = new of(i7(c7.map((e) => i7(s.get(e))), !0), c7.map((e) => S[e]));
+			}, C = new of(o7(u7.map((e) => o7(s.get(e))), !0), u7.map((e) => S[e]));
 			for (let e of [...s.values()].flat()) e.dispose();
 			a.forEach((e, t) => (n.parents[t] < 0 ? C : a[n.parents[t]]).add(e)), C.bind(new df(a, r.map((e) => new q().makeTranslation(-e.x, -e.y, -e.z))), new q()), C.frustumCulled = !1, C.castShadow = C.receiveShadow = !0;
 			let w = new rx(o);
@@ -15049,8 +15065,8 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 		return i || this.kits.set(r, i = this.furnish(e, n)), i;
 	}
 	furnish(e, t) {
-		let n = new fo(), { frame: r, pad: i, plate: a, yellow: o } = this.tones, s = p8[e], c = h5[e] ?? {}, l = e7(t), u = (e, n = 0) => {
-			let [r, i] = t7(t, l, e);
+		let n = new fo(), { frame: r, pad: i, plate: a, yellow: o } = this.tones, s = p8[e], c = _5[e] ?? {}, l = n7(t), u = (e, n = 0) => {
+			let [r, i] = r7(t, l, e);
 			return c.front ? Q(r, i, n) : Q(n, i, r);
 		}, d = (e, t, r = n) => {
 			let i = new fd(e, t);
@@ -15060,11 +15076,11 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 			e.position.copy(t).add(n).multiplyScalar(.5), e.scale.set(1, r.length(), 1), e.quaternion.setFromUnitVectors(Q(0, 1, 0), r.normalize());
 		}, m = (e, t) => d(new gp(e, e, 1, 16), t);
 		for (let e of s.props ?? []) {
-			let t = e.width * l, n = e.deep ?? (r7(e) ? .3 : .05);
+			let t = e.width * l, n = e.deep ?? (a7(e) ? .3 : .05);
 			e.line.slice(1).forEach((a, o) => {
-				let [s, l] = [u(e.line[o], e.aside), u(a, e.aside)], f = l.clone().sub(s), p = new mb(n, f.length() + (r7(e) ? t : t * .6), t, 3, Math.min(t, n) * (r7(e) ? .4 : .25));
+				let [s, l] = [u(e.line[o], e.aside), u(a, e.aside)], f = l.clone().sub(s), p = new mb(n, f.length() + (a7(e) ? t : t * .6), t, 3, Math.min(t, n) * (a7(e) ? .4 : .25));
 				c.front && p.rotateY(Math.PI / 2);
-				let m = d(p, r7(e) ? i : r);
+				let m = d(p, a7(e) ? i : r);
 				m.position.copy(s).add(l).multiplyScalar(.5), m.quaternion.setFromUnitVectors(Q(0, 1, 0), f.normalize());
 			});
 		}
@@ -15073,7 +15089,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 		let { gear: h } = s, g = (e) => [e.grip("l"), e.grip("r")], _ = () => {};
 		if (h?.kind === "plate" || h?.kind === "barbell") {
 			let { half: e, r: t = .17 } = h.kind === "barbell" ? h : { half: .5 }, i = new fo();
-			n.add(i), d(f(h7, e * 2 + .18), r, i);
+			n.add(i), d(f(_7, e * 2 + .18), r, i);
 			for (let n of [-1, 1]) d(f(t, .045, n * e), a, i), d(f(t * .32, .07, n * e), r, i);
 			_ = (e) => {
 				let [t, n] = g(e);
@@ -15082,7 +15098,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 		} else if (h?.kind === "dumbbell") {
 			let e = (c.single ? ["r"] : c.one ? [c.one] : ["l", "r"]).map((e) => {
 				let t = new fo();
-				n.add(t), d(f(h7, .2), r, t);
+				n.add(t), d(f(_7, .2), r, t);
 				for (let e of [-1, 1]) d(f(.052, .05, e * .09), a, t);
 				return c.single && t.scale.setScalar(1.25), {
 					bell: t,
@@ -15100,7 +15116,7 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				p(e, n, r);
 			};
 		} else if (h?.kind === "cable") {
-			let [e, t] = [m(h7, a), m(.006, r)], n = u(h.to);
+			let [e, t] = [m(_7, a), m(.006, r)], n = u(h.to);
 			_ = (r) => {
 				let [i, a] = g(r), o = a.clone().sub(i).normalize().multiplyScalar(.06);
 				p(e, i.clone().sub(o), a.clone().add(o)), p(t, i.clone().add(a).multiplyScalar(.5), n);
@@ -15116,6 +15132,12 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 				if (h.on === "back" ? e.position.copy(o.p).setX(0).add(Q(0, -.07, -.18).applyQuaternion(r.q)) : e.position.copy(a.p).lerp(i.p, .14).setX(0).add(Q(0, 0, -.1).applyQuaternion(i.q)), t) for (let [n, r] of [-1, 1].entries()) p(t.sticks[n], t.hinge.clone().setX(r * .27), e.position.clone().setX(r * .2));
 			};
 		}
+		if (h?.kind === "sled") {
+			let e = new fo();
+			n.add(e), d(new hp(.03, .62, 8, 24).scale(5.4, 1, 1), i, e), _ = ({ world: { spine_03: t, upperarm_l: n, upperarm_r: r } }) => {
+				e.quaternion.copy(t.q), e.position.copy(n.p).add(r.p).multiplyScalar(.5).add(Q(0, -.14, -.155).applyQuaternion(t.q));
+			};
+		}
 		return {
 			group: n,
 			follow: _
@@ -15124,13 +15146,13 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 	view(e, t, n) {
 		let r = t + e, i = this.views.get(r);
 		if (i) return i;
-		let a = h5[e] ?? {}, o = a.front ? -(a.yaw ?? .35) : -(Math.PI / 2 - (a.yaw ?? .5)), s = n9(o), c = Q(0, 1, 0).cross(s).normalize(), l = s.clone().cross(c), [u, d] = [new U(1e400, 1e400), new U(-1e400, -1e400)], f = (e, t) => {
+		let a = _5[e] ?? {}, o = a.front ? -(a.yaw ?? .35) : -(Math.PI / 2 - (a.yaw ?? .5)), s = i9(o), c = Q(0, 1, 0).cross(s).normalize(), l = s.clone().cross(c), [u, d] = [new U(1e400, 1e400), new U(-1e400, -1e400)], f = (e, t) => {
 			let [n, r] = [e.dot(c), e.dot(l)];
 			u.min(new U(n - t, r - t)), d.max(new U(n + t, r + t));
 		}, { frames: p } = p8[e], m = this.kit(e, t, n.rig), h = Math.max(2, p.length * 2);
 		for (let t = 0; t <= h; t++) {
-			let r = _7(e, p8[e].beat * (p.length - 1) * t / h);
-			n.rig.pose(n7(e, r, n.rig)), m.follow(n.rig);
+			let r = t9(e, p8[e].beat * (p.length - 1) * t / h);
+			n.rig.pose(i7(e, r, n.rig)), m.follow(n.rig);
 			let { world: i } = n.rig;
 			f(Q(0, .095, 0).applyQuaternion(i.head.q).add(i.head.p), .2);
 			for (let [e, t] of [
@@ -15162,8 +15184,8 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 		if (!s || !c) return;
 		let l = this.gl.getSize(new U());
 		(l.x < s || l.y < c) && this.gl.setSize(Math.max(l.x, s), Math.max(l.y, c), !1);
-		let u = this.person(n), d = this.view(t, n, u), f = a === void 0 ? _7(t, i) : p8[t].frames[a === "cover" ? p8[t].cover ?? 0 : a];
-		u.rig.pose(n7(t, f, u.rig)), u.wear(r);
+		let u = this.person(n), d = this.view(t, n, u), f = a === void 0 ? t9(t, i) : p8[t].frames[a === "cover" ? p8[t].cover ?? 0 : a];
+		u.rig.pose(i7(t, f, u.rig)), u.wear(r);
 		let p = i % 3700;
 		if (u.face.draw(a === void 0 && p > 3500 ? 1 - Math.sin((p - 3500) / 200 * Math.PI) : 1, p8[t].gear && !o ? "push" : "calm"), u.bones.tail) {
 			let e = u.rig.world.head.q.clone().invert();
@@ -15186,38 +15208,38 @@ var e9 = .12, t9 = new mg(-1, 1, 1, -1, .1, 30), n9 = (e) => Q(Math.sin(e) * Mat
 			};
 		}
 		let h = Math.max(d.w / s, d.h / c), [g, _] = [s * h / 2, c * h / 2];
-		Object.assign(t9, {
+		Object.assign(r9, {
 			left: -g,
 			right: g,
 			top: _,
 			bottom: -_
 		});
-		let v = n9(d.yaw);
-		t9.position.copy(d.mid).addScaledVector(v, 12), t9.lookAt(d.mid), t9.updateProjectionMatrix();
+		let v = i9(d.yaw);
+		r9.position.copy(d.mid).addScaledVector(v, 12), r9.lookAt(d.mid), r9.updateProjectionMatrix();
 		let y = Q(0, 1, 0).cross(v).normalize();
 		this.sun.target.position.copy(d.mid), this.sun.position.copy(d.mid).addScaledVector(v, 2.2).addScaledVector(y, -1.6).add(Q(0, 2.9, 0)), this.rim.target.position.copy(d.mid), this.rim.position.copy(d.mid).addScaledVector(v, -2.4).addScaledVector(y, 2).add(Q(0, 1.6, 0)), this.scene.remove(...this.shown), this.shown = o ? [u.mesh] : [u.mesh, m.group], this.scene.add(...this.shown);
 		let b = this.canvas.height - c;
-		this.gl.setViewport(0, 0, s, c), this.gl.setScissor(0, 0, s, c), this.gl.render(this.scene, t9);
+		this.gl.setViewport(0, 0, s, c), this.gl.setScissor(0, 0, s, c), this.gl.render(this.scene, r9);
 		let x = e.getContext("2d");
 		x.clearRect(0, 0, s, c), x.drawImage(this.canvas, 0, b, s, c, 0, 0, s, c);
 	}
 }, 
 // tools/landing.ts
-i9 = {
+o9 = {
 	green: t.gym,
 	leaf: r.gym,
 	coral: r.fitness,
 	sky: r.mobility,
 	calm: i
 };
-function a9(e) {
-	let t = new r9(e);
+function s9(e) {
+	let t = new a9(e);
 	return (e, n, r, i, a) => {
 		let o = Math.min(devicePixelRatio, 2), [s, c] = [Math.round(e.clientWidth * o), Math.round(e.clientHeight * o)];
 		(e.width !== s || e.height !== c) && Object.assign(e, {
 			width: s,
 			height: c
-		}), t.draw(e, n, r, i9[i], a ?? 0, a === null ? "cover" : void 0);
+		}), t.draw(e, n, r, o9[i], a ?? 0, a === null ? "cover" : void 0);
 	};
 }
-export { a9 as start };
+export { s9 as start };
